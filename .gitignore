@@ -1,0 +1,42 @@
+# Secrets and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Installed packages
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+out/
+.next/
+.cache/
+coverage/
+
+# Logs
+*.log
+
+# Machine learning data and models (too big for git)
+/data/
+/models/
+*.parquet
+*.ckpt
+*.safetensors
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local AI tools
+.claude/
+skills-lock.json
