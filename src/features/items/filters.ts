@@ -18,9 +18,10 @@ const LOOKALIKES = new Map([
 
 const toWords = (text: string) =>
   text
+    .normalize('NFD')
     .toLowerCase()
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/['’\p{Mark}]/gu, '')
+    .replace(/[^\p{Letter}\p{Number}]+/gu, ' ')
     .trim();
 
 function matchesWord({ item, word }: { item: Item; word: string }): boolean {
@@ -33,6 +34,7 @@ function matchesWord({ item, word }: { item: Item; word: string }): boolean {
 
 export function filterItems({ items, filters }: { items: readonly Item[]; filters: Filters }): Item[] {
   const words = toWords(filters.query).split(' ').filter(Boolean);
+  if (words.length === 0 && filters.query.trim() !== '') return [];
   return items.filter(
     (item) =>
       (filters.kind === null || item.kind === filters.kind) &&

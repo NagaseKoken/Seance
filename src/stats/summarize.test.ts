@@ -21,8 +21,8 @@ test('ranks heroes by win rate and gives each one a tier', () => {
   const standings = summarizeHeroes({
     heroes: [hero(1), hero(2)],
     heroRows: [
-      { hero_id: 1, wins: 44, matches: 100 },
-      { hero_id: 2, wins: 56, matches: 100 },
+      { hero_id: 1, wins: 440, matches: 1000 },
+      { hero_id: 2, wins: 560, matches: 1000 },
     ],
     matchupRows: [],
   });
@@ -32,12 +32,21 @@ test('ranks heroes by win rate and gives each one a tier', () => {
   ]);
 });
 
+test('gives no tier to a hero with only a few games', () => {
+  const heroRows = [
+    { hero_id: 1, wins: 3, matches: 3 },
+    { hero_id: 2, wins: 500, matches: 1000 },
+  ];
+  const standings = summarizeHeroes({ heroes: [hero(1), hero(2)], heroRows, matchupRows: [] });
+  expect(standings.map(({ hero: { id } }) => id)).toEqual([2]);
+});
+
 test('counts how often a hero is picked per match, with twelve players in a match', () => {
   const [first] = summarizeHeroes({
     heroes: [hero(1)],
     heroRows: [
-      { hero_id: 1, wins: 30, matches: 60 },
-      { hero_id: 99, wins: 570, matches: 1140 },
+      { hero_id: 1, wins: 3000, matches: 6000 },
+      { hero_id: 99, wins: 57000, matches: 114000 },
     ],
     matchupRows: [],
   });
@@ -54,7 +63,7 @@ test('finds the matchups that stand out, not the enemies that everyone beats', (
   };
   const standing = summarizeHeroes({
     heroes,
-    heroRows: [{ hero_id: 10, wins: 50, matches: 100 }],
+    heroRows: [{ hero_id: 10, wins: 500, matches: 1000 }],
     matchupRows: heroes.flatMap(({ id }) =>
       heroes
         .filter((enemy) => enemy.id !== id)

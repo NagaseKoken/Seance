@@ -6,7 +6,7 @@ export function SceneFacts({ hero, standing, days }: { hero: Hero; standing: Her
   if (!standing) {
     return (
       <p className="mt-6 max-w-[22em] animate-fall text-[24px] leading-[1.15] font-semibold [--delay:0.2s]">
-        No matches with {hero.name} in the last {days} days, so there is no tier or win rate yet.
+        Too few matches with {hero.name} in the last {days} days, so there is no tier or win rate yet.
       </p>
     );
   }

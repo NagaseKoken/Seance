@@ -18,13 +18,13 @@ function Numbers({ stats }: { stats: Ability['stats'] }) {
   );
 }
 
-function Upgrades({ upgrades }: { upgrades: readonly string[] }) {
+function Upgrades({ upgrades }: { upgrades: Ability['upgrades'] }) {
   return (
     <ol className="space-y-1.5">
-      {upgrades.map((upgrade, index) => (
-        <li key={upgrade} className="flex items-baseline gap-3 leading-[1.15]">
-          <span className="w-[0.6em] flex-none text-[30px] leading-none font-bold text-amber">{index + 1}</span>
-          {upgrade}
+      {upgrades.map(({ tier, text }) => (
+        <li key={tier} className="flex items-baseline gap-3 leading-[1.15]">
+          <span className="w-[0.6em] flex-none text-[30px] leading-none font-bold text-amber">{tier}</span>
+          {text}
         </li>
       ))}
     </ol>

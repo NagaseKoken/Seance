@@ -1,6 +1,7 @@
 import type { Hero, Item } from '@/catalog/schema';
 import type { HeroRow, ItemRow, MatchupRow } from './api';
 import { tierFor, type Tier } from './tiers';
+import { FEWEST_GAMES_TO_JUDGE } from './window';
 
 const PLAYERS_PER_MATCH = 12;
 const MATCHUPS_SHOWN = 4;
@@ -64,7 +65,7 @@ export function summarizeHeroes({
   return heroRows
     .flatMap((row) => {
       const hero = heroesById.get(row.hero_id);
-      if (!hero || row.matches === 0) return [];
+      if (!hero || row.matches < FEWEST_GAMES_TO_JUDGE) return [];
       const winRate = percent(row.wins, row.matches);
       const matchups = (edgesByHero.get(row.hero_id) ?? [])
         .flatMap(({ enemyId, winRate: against, edge }) => {

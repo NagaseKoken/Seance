@@ -4,7 +4,7 @@ import { KINDS, type Hero, type Item } from './schema';
 import { readCooldown, readOfficialWording, readStats, tooltipShape } from './tooltip';
 
 const FEWEST_ITEMS = 100;
-const FEWEST_HEROES = 30;
+export const FEWEST_HEROES = 30;
 
 const normalShopIcon = z.string().regex(new RegExp(`/images/items/(?:${KINDS.join('|')})/`));
 
@@ -15,6 +15,7 @@ const inNormalShop = z
     type: z.literal('upgrade'),
     shopable: z.literal(true),
     disabled: z.literal(false).nullish(),
+    item_slot_type: z.enum(KINDS),
     shop_image_webp: normalShopIcon,
     name: z.string(),
     class_name: z.string(),
@@ -47,7 +48,7 @@ const toSlug = (name: string): string =>
     .replace(/&/g, 'and')
     .replace(/[^a-z0-9]+/g, '-');
 
-function requireAtLeast<T>({ fewest, found, what }: { fewest: number; found: T[]; what: string }): T[] {
+export function requireAtLeast<T>({ fewest, found, what }: { fewest: number; found: T[]; what: string }): T[] {
   if (found.length < fewest) throw new Error(`Deadlock API returned only ${found.length} ${what}`);
   return found;
 }

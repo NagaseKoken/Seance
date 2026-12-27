@@ -1,3 +1,4 @@
+import { matchName } from '@/components/search-name';
 import type { HeroStanding } from '@/stats/summarize';
 import { TIERS, type Tier } from '@/stats/tiers';
 
@@ -24,11 +25,9 @@ const COMPARE: Record<SortColumn, (a: HeroStanding, b: HeroStanding) => number> 
   pickRate: (a, b) => a.pickRate - b.pickRate,
 };
 
-const searchable = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
-
 export function searchHeroes(standings: readonly HeroStanding[], query: string): HeroStanding[] {
-  const wanted = searchable(query);
-  return standings.filter(({ hero }) => searchable(hero.name).includes(wanted));
+  if (query.trim() === '') return [...standings];
+  return standings.filter(({ hero }) => matchName({ name: hero.name, query }) !== null);
 }
 
 export function nextSort(current: Sort, column: SortColumn): Sort {

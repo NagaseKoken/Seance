@@ -1,14 +1,16 @@
 import { z } from 'zod';
 import { limitTo } from './limit';
-import { inWindow, mergeRows, recentWindows, STATS_DAYS, type Window } from './window';
+import { FEWEST_GAMES_TO_JUDGE, inWindow, mergeRows, recentWindows, STATS_DAYS, type Window } from './window';
 
 const API = 'https://api.deadlock-api.com/v1/analytics';
 const REQUESTS_AT_ONCE = 6;
 const RETRY_AFTER_MS = [2_000, 5_000, 10_000] as const;
 
-const heroRows = z.array(z.object({ hero_id: z.number(), wins: z.number(), matches: z.number() }));
-const itemRows = z.array(z.object({ item_id: z.number(), wins: z.number(), matches: z.number() }));
-const matchupRows = z.array(
+export const filledList = <T extends z.ZodType>(row: T) => z.array(row).min(1);
+
+const heroRows = filledList(z.object({ hero_id: z.number(), wins: z.number(), matches: z.number() }));
+const itemRows = filledList(z.object({ item_id: z.number(), wins: z.number(), matches: z.number() }));
+const matchupRows = filledList(
   z.object({
     hero_id: z.number(),
     enemy_hero_id: z.number(),
@@ -87,4 +89,4 @@ export const fetchMatchupRows = async () =>
     }),
     ({ hero_id, enemy_hero_id }) => `${hero_id} ${enemy_hero_id}`,
     (a, b) => ({ ...a, wins: a.wins + b.wins, matches_played: a.matches_played + b.matches_played }),
-  );
+  ).filter(({ matches_played }) => matches_played >= FEWEST_GAMES_TO_JUDGE);

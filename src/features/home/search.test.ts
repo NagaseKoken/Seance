@@ -16,6 +16,7 @@ const found = (query: string) => findByName(entries, query).map(({ name }) => na
 
 test('ignores case, spaces, accents and punctuation', () => {
   expect(found('mo krill')).toEqual(['Mo & Krill']);
+  expect(found('mo and krill')).toEqual(['Mo & Krill']);
   expect(found('hunters aura')).toEqual(["Hunter's Aura"]);
   expect(found('HUNTER’S')).toEqual(["Hunter's Aura"]);
   expect(found('seance')).toEqual(['Séance']);

@@ -57,8 +57,10 @@ export function ItemBrowser({
   }, [filters, fadeOut]);
 
   return (
-    <main className="relative z-[31] px-gutter pt-[clamp(10px,2vw,26px)] pb-[90px] lg:flex lg:gap-11">
-      <div className="min-w-0 lg:flex-1">
+    <main
+      className={`relative z-[31] px-gutter pt-[clamp(10px,2vw,26px)] pb-[90px] ${selected === null ? '' : 'lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-x-11'}`}
+    >
+      <div className="min-w-0">
         <div className="mb-[18px] flex flex-wrap items-end justify-between gap-x-6 gap-y-2.5">
           <div className="flex items-baseline gap-[18px] text-shadow-[0_3px_24px_rgb(5_7_12/0.7)]">
             <h1 className="overflow-hidden pr-1 pb-2 text-[clamp(62px,6vw,84px)] leading-[0.92] font-bold tracking-[-0.02em]">
@@ -71,7 +73,7 @@ export function ItemBrowser({
           <Segmented label="View" segments={VIEWS} value={view} onChange={setView} className="gap-1 rounded-md bg-ink/86 p-[5px]" />
         </div>
         <FilterBar prices={pricesOf(items)} filters={filters} onChange={setFilters} />
-        <SlidingList key={view} backToTopOn={shownFilters} className="scroll-mt-24">
+        <SlidingList key={view} backToTopOn={shownFilters} className="scroll-mt-24 sm:[&_a]:scroll-mt-44">
           {shown.length === 0 ? (
             <div className="min-h-[40vh] animate-fall py-10">
               <p className="mb-[18px] text-[34px] font-bold">No items found</p>
@@ -99,9 +101,7 @@ export function ItemBrowser({
           )}
         </SlidingList>
       </div>
-      <div className={`${selected === null ? 'contents' : 'lg:w-[440px] lg:flex-none'} ${replacedAnother ? '*:animate-none!' : ''}`}>
-        {children}
-      </div>
+      <div className={replacedAnother ? '*:animate-none!' : undefined}>{children}</div>
     </main>
   );
 }

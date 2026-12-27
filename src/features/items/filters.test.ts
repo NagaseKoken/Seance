@@ -73,3 +73,10 @@ test('offers each price the items have once, cheapest first', () => {
 test('shows everything when the search is only spaces', () => {
   expect(found([item('Grit'), item('Leech')], { query: '   ' })).toEqual(['Grit', 'Leech']);
 });
+
+test('finds nothing for text that no item contains, in any alphabet', () => {
+  const items = [item('Healbane'), item('Leech')];
+  expect(found(items, { query: 'лечение' })).toEqual([]);
+  expect(found(items, { query: 'heal лечение' })).toEqual([]);
+  expect(found(items, { query: '!!!' })).toEqual([]);
+});

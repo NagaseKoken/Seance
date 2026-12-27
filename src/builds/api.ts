@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { requestRows } from '@/stats/api';
+import { filledList, requestRows } from '@/stats/api';
 import { mergeRows } from '@/stats/window';
 
 const ASCENDANT = '101';
 
-const heroGames = z.array(z.object({ hero_id: z.number(), matches: z.number() }));
-const itemBuys = z.array(
+const heroGames = filledList(z.object({ hero_id: z.number(), matches: z.number() }));
+const itemBuys = filledList(
   z.object({ bucket: z.number(), item_id: z.number(), matches: z.number(), avg_buy_time_s: z.number() }),
 );
 const abilityOrders = z.array(z.object({ abilities: z.array(z.number()), matches: z.number() }));

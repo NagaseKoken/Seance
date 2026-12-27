@@ -69,7 +69,11 @@ export async function ItemDetails({ item, rate, days }: { item: Item; rate: Item
           <p className="text-[38px] leading-none font-bold">
             {formatNumber(item.price)} <span className="text-[22px] font-semibold">souls</span>
           </p>
-          <p className={`mt-[7px] text-[23px] font-semibold ${KIND_COLOR[item.kind]}`}>{KIND_LABEL[item.kind]}</p>
+          <p
+            className={`relative isolate mt-[7px] w-fit text-[23px] font-semibold before:absolute before:-inset-x-2 before:-inset-y-1 before:-z-1 before:rounded-sm before:bg-ink/70 ${KIND_COLOR[item.kind]}`}
+          >
+            {KIND_LABEL[item.kind]}
+          </p>
           {item.pressToUse && <p className="mt-[7px] font-semibold">Press to use</p>}
           {item.cooldownSeconds !== null && <p>{item.cooldownSeconds} second cooldown</p>}
         </div>

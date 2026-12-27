@@ -4,6 +4,18 @@ import Link from 'next/link';
 import type { Route } from 'next';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { PageTop } from './page-top';
+
+const coversPage = (panel: HTMLElement) => getComputedStyle(panel).position === 'fixed';
+
+function keepFocusInside(panel: HTMLElement, event: KeyboardEvent) {
+  const stops = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button'));
+  const [from, to] = event.shiftKey ? [stops.at(0), stops.at(-1)] : [stops.at(-1), stops.at(0)];
+  const active = document.activeElement;
+  if (active !== from && panel.contains(active)) return;
+  event.preventDefault();
+  to?.focus();
+}
 
 export function DetailPanel({
   label,
@@ -19,25 +31,29 @@ export function DetailPanel({
   const closeLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
     const opener = document.activeElement;
-    if (panel.current && getComputedStyle(panel.current).position === 'fixed') {
-      closeLink.current?.focus({ preventScroll: true });
-    }
+    if (coversPage(element) || opener?.matches(':focus-visible')) closeLink.current?.focus({ preventScroll: true });
     return () => {
-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+      const active = document.activeElement;
+      const isElsewhere = active !== null && active !== document.body && !element.contains(active) && active.checkVisibility();
+      if (!isElsewhere && opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
 
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !event.defaultPrevented) router.push(closeHref, { scroll: false });
+      if (event.key === 'Tab' && panel.current && coversPage(panel.current)) keepFocusInside(panel.current, event);
     };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [closeHref, router]);
 
   return (
     <>
+      <PageTop />
       <Link
         href={closeHref}
         scroll={false}

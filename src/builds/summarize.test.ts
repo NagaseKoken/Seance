@@ -35,7 +35,7 @@ const build = (changes: Partial<Parameters<typeof summarizeBuild>[0]> = {}) =>
       { hero_id: HERO, matches: 1000 },
     ],
     itemBuys: [],
-    abilityOrders: [],
+    abilityOrders: [{ abilities: [7], matches: 1000 }],
     ...changes,
   });
 
@@ -74,6 +74,10 @@ test('shows no build for a hero with too few games', () => {
   });
   expect(build({ ...shown, heroGames: [] }).games).toBe(0);
   expect(build({ ...shown, heroGames: [{ hero_id: HERO, matches: 100 }] })).toMatchObject({ upgradeOrder: [7] });
+});
+
+test('refuses to call the ability order unknown for a hero many people play', () => {
+  expect(() => build({ abilityOrders: [] })).toThrow();
 });
 
 test('adds up many rare orders to find which ability is maxed first, second and third', () => {

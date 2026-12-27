@@ -10,6 +10,9 @@ export interface ListSettings {
 
 const FIRST_SORT: Sort = { column: 'winRate', direction: 'descending' };
 
+export const HIDE_LIST_UNTIL_ADDRESS_IS_READ =
+  "if(/[?&](find|view)=/.test(location.search))document.currentScript.parentElement.dataset.waiting=''";
+
 export function readSettings(search: string): ListSettings {
   const params = new URLSearchParams(search);
   const column = SORT_COLUMNS.find((candidate) => candidate === params.get('sort'));

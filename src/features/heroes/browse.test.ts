@@ -55,3 +55,14 @@ test('fills one row, splits a big tier into even rows, and keeps a tiny tier fro
   expect(columnsFor({ count: 17, fewest: 8, most: 15 })).toBe(9);
   expect(columnsFor({ count: 1, fewest: 5, most: 9 })).toBe(5);
 });
+
+test('finds a hero with an & in the name when "and" is typed instead', () => {
+  expect(names(searchHeroes(all, 'mo and krill'))).toEqual(['Mo & Krill']);
+  expect(names(searchHeroes(all, 'Mo an'))).toEqual(['Mo & Krill']);
+});
+
+test('finds nobody for text that no name contains, in any alphabet', () => {
+  expect(searchHeroes(all, 'лечение')).toEqual([]);
+  expect(searchHeroes(all, '아브람스')).toEqual([]);
+  expect(searchHeroes(all, '!!!')).toEqual([]);
+});

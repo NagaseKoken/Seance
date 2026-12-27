@@ -6,6 +6,7 @@ const SUBJECTS = ['damage', 'healing', 'effect', 'status', 'distance', 'time', '
 type Subject = (typeof SUBJECTS)[number];
 
 const MOST_BEFORE_COOLDOWN = 3;
+const NEAREST_REAL_RANGE = 2;
 const FARTHEST_REAL_RANGE = 100;
 const SHORTEST_REAL_DURATION = 0.5;
 
@@ -85,9 +86,10 @@ export function readNumbers({ properties, tooltip_details }: RawAbility): Stat[]
     })
     .filter(isPresent);
   const { AbilityCastRange: range, AbilityDuration: duration } = properties;
+  const reach = readAmount(range?.value);
   const others = [
     ...additional_header_properties.map(figureFor),
-    readAmount(range?.value) <= FARTHEST_REAL_RANGE ? figureOf(range) : undefined,
+    reach >= NEAREST_REAL_RANGE && reach <= FARTHEST_REAL_RANGE ? figureOf(range) : undefined,
     figureFor('Radius'),
     readAmount(duration?.value) >= SHORTEST_REAL_DURATION ? figureOf(duration) : undefined,
     ...info_sections.flatMap(({ basic_properties }) => basic_properties.map(figureFor)),

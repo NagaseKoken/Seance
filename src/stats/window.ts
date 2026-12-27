@@ -2,6 +2,8 @@ export const STATS_DAYS = 14;
 
 const DAY_SECONDS = 24 * 60 * 60;
 
+export const FEWEST_GAMES_TO_JUDGE = 1000;
+
 export interface Window {
   from: number;
   days: number;

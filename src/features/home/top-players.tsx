@@ -54,7 +54,7 @@ export function TopPlayers({ players }: { players: Record<Region, readonly TopPl
         <Segmented label="Region" segments={SEGMENTS} value={region} onChange={setRegion} className="mb-3.5" />
       </div>
       {shown.length === 0 ? (
-        <p className="text-muted">Nobody is ranked here yet.</p>
+        <p className="text-muted">This ranking is not available right now.</p>
       ) : (
         <ol key={region} className="flex flex-col gap-1">
           {shown.map((player, index) => (

@@ -2,10 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useRef, type KeyboardEvent } from 'react';
+import { InlineScript } from '@/components/inline-script';
 import { Segmented } from '@/components/segmented';
 import type { HeroStanding } from '@/stats/summarize';
 import { groupByTier, nextSort, searchHeroes, sortHeroes } from './browse';
 import { HeroTable } from './hero-table';
+import { HIDE_LIST_UNTIL_ADDRESS_IS_READ } from './list-settings';
 import { TierList } from './tier-list';
 import { useListSettings } from './use-list-settings';
 
@@ -17,7 +19,7 @@ const VIEWS = [
 export function HeroBrowser({ standings, days }: { standings: readonly HeroStanding[]; days: number }) {
   const router = useRouter();
   const field = useRef<HTMLInputElement>(null);
-  const { settings, change } = useListSettings();
+  const { settings, addressRead, change } = useListSettings();
   const { query, view, sort } = settings;
 
   const found = searchHeroes(standings, query);
@@ -34,7 +36,8 @@ export function HeroBrowser({ standings, days }: { standings: readonly HeroStand
   };
 
   return (
-    <main className="px-gutter pt-[clamp(10px,2vw,26px)] pb-[clamp(56px,7vw,100px)]">
+    <main suppressHydrationWarning className="px-gutter pt-[clamp(10px,2vw,26px)] pb-[clamp(56px,7vw,100px)]">
+      <InlineScript html={HIDE_LIST_UNTIL_ADDRESS_IS_READ} />
       <div
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 -z-10 h-[clamp(560px,62vw,940px)] bg-ink transition-opacity duration-700 ${view === 'table' ? 'opacity-55' : 'opacity-0'}`}
@@ -87,19 +90,21 @@ export function HeroBrowser({ standings, days }: { standings: readonly HeroStand
       <p role="status" className="sr-only">
         {query.trim() !== '' && `${found.length} ${found.length === 1 ? 'hero' : 'heroes'} found`}
       </p>
-      {found.length === 0 ? (
-        <p className="my-[clamp(60px,9vw,130px)] animate-fall text-[clamp(30px,3.6vw,52px)] leading-none font-bold">
-          No hero with that name
-        </p>
-      ) : view === 'tiers' ? (
-        <TierList groups={groupByTier(found)} />
-      ) : (
-        <HeroTable
-          standings={sortHeroes(found, sort)}
-          sort={sort}
-          onSort={(column) => change({ sort: nextSort(sort, column) })}
-        />
-      )}
+      <div className={addressRead ? undefined : 'in-data-waiting:min-h-dvh in-data-waiting:*:hidden'}>
+        {found.length === 0 ? (
+          <p className="my-[clamp(60px,9vw,130px)] animate-fall text-[clamp(30px,3.6vw,52px)] leading-none font-bold">
+            No hero with that name
+          </p>
+        ) : view === 'tiers' ? (
+          <TierList groups={groupByTier(found)} />
+        ) : (
+          <HeroTable
+            standings={sortHeroes(found, sort)}
+            sort={sort}
+            onSort={(column) => change({ sort: nextSort(sort, column) })}
+          />
+        )}
+      </div>
     </main>
   );
 }

@@ -37,7 +37,7 @@ export default async function HeroPage({ params }: PageProps<'/heroes/[slug]'>) 
   ]);
   const standing = standings.find((candidate) => candidate.hero.slug === hero.slug);
   const sections = [
-    { id: 'abilities', label: 'Abilities' },
+    ...(abilities.length > 0 ? [{ id: 'abilities', label: 'Abilities' }] : []),
     { id: 'build', label: 'Build' },
     ...(standing ? [{ id: 'matchups', label: 'Matchups' }] : []),
     { id: 'beat', label: `Beat ${hero.name}` },

@@ -93,3 +93,55 @@ test('never scrolls sideways', async ({ page }) => {
     expect(await extraWidth(page)).toBeLessThanOrEqual(0);
   }
 });
+
+for (const { path, shown } of [
+  { path: '/heroes?view=table', shown: 'table' },
+  { path: '/heroes?find=haze', shown: 'one hero' },
+]) {
+  test(`${path} never shows the full tier list first`, async ({ page }) => {
+    const heroes = page.getByRole('main').getByRole('link');
+    let release = () => {};
+    const released = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/_next/static/**/*.js*', async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: 'commit' });
+    await expect(page.getByRole('contentinfo')).toBeAttached();
+    await expect(heroes).toHaveCount(0);
+    release();
+    if (shown === 'table') {
+      await expect(rows(page).first()).toBeVisible();
+      await expect(page.getByRole('main').getByRole('region')).toHaveCount(0);
+    } else {
+      await expect(heroes).toHaveText([/^Haze/]);
+    }
+  });
+}
+
+test('the plain page shows the tier list before any script has run', async ({ browser, page }) => {
+  await page.goto('/heroes');
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const early = await context.newPage();
+  await early.goto(page.url());
+  await expect(early.getByRole('main').getByRole('region', { name: 'S tier' }).getByRole('link').first()).toBeVisible();
+  await context.close();
+});
+
+test('the table fits a screen of 320 pixels, whatever it is sorted by', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/heroes?view=table');
+  for (const column of ['Hero', 'Tier', 'Wins', 'Picked']) {
+    const header = page.getByRole('columnheader', { name: column });
+    await header.getByRole('button').click();
+    await expect(header).not.toHaveAttribute('aria-sort', 'none');
+    const right = await page.getByRole('table').evaluate((table) => {
+      const range = document.createRange();
+      range.selectNodeContents(table);
+      return Math.max(table.getBoundingClientRect().right, range.getBoundingClientRect().right);
+    });
+    expect(right, column).toBeLessThanOrEqual(320);
+  }
+});

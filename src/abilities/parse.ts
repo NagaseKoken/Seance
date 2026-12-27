@@ -12,7 +12,7 @@ export function parseAbilities(response: { heroes: unknown; abilities: unknown }
   const heroes = entries
     .parse(response.heroes)
     .filter((entry) => playable.safeParse(entry).success)
-    .map((entry) => heroSignatures.parse(entry));
+    .flatMap((entry) => heroSignatures.safeParse(entry).data ?? []);
   const byClassName = new Map(
     entries.parse(response.abilities).flatMap((entry) => {
       const { data } = named.safeParse(entry);
@@ -20,13 +20,11 @@ export function parseAbilities(response: { heroes: unknown; abilities: unknown }
     }),
   );
 
-  const signatures = heroes.map(({ id, name, items }) => ({
-    id,
-    name,
-    raws: [items.signature1, items.signature2, items.signature3, items.signature4].map((className) =>
-      rawAbility.parse(byClassName.get(className)),
-    ),
-  }));
+  const signatures = heroes.flatMap(({ id, name, items }) => {
+    const classNames = [items.signature1, items.signature2, items.signature3, items.signature4];
+    const raws = classNames.flatMap((className) => rawAbility.safeParse(byClassName.get(className)).data ?? []);
+    return raws.length === classNames.length ? [{ id, name, raws }] : [];
+  });
   const properNouns = findProperNouns(signatures.flatMap(({ raws }) => raws));
 
   return Object.fromEntries(

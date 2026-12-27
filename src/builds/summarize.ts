@@ -67,6 +67,7 @@ export function summarizeBuild({
 }): HeroBuild {
   const games = heroGames.find((row) => row.hero_id === heroId)?.matches ?? 0;
   if (games < FEWEST_GAMES) return { games, early: [], middle: [], late: [], upgradeOrder: [] };
+  if (abilityOrders.length === 0) throw new Error(`Deadlock API returned no ability orders for hero ${heroId}`);
 
   const itemsById = new Map(items.map((item) => [item.id, item]));
   const bought = itemBuys

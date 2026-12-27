@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageTop } from '@/components/page-top';
 
 export const metadata: Metadata = {
   title: 'Items',
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function ItemsPage() {
-  return null;
+  return <PageTop />;
 }

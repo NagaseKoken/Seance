@@ -6,6 +6,8 @@ const SHOWN = 4;
 const VALVE_TIME_ZONE = 'America/Los_Angeles';
 const TITLE_DATE = /\b(\d{1,2})-(\d{1,2})-(\d{4})\b/;
 const CHANGE_LINE = /^\s*-+\s*([^:]+):/;
+const LISTED_LINE = /^\s*-\s*(?=[^\s-])/;
+const EVERYDAY_TITLE = /^(?:minor |gameplay )?update$/i;
 
 const calendarDate = z.iso.date();
 const valveCalendar = new Intl.DateTimeFormat('en-CA', {
@@ -23,22 +25,21 @@ export interface GameUpdate {
   url: string;
   heroes: readonly Hero[];
   itemCount: number;
+  hasOtherChanges: boolean;
 }
 
 const nameKey = (name: string) => name.trim().toLowerCase().replaceAll('’', "'").replace(/^the /, '');
 
-function changedNames(contents: string): Set<string> {
-  const lines = contents
+const linesOf = (contents: string): string[] =>
+  contents
     .replace(/\[\*\]/g, '\n- ')
     .replace(/\[\/?(?:p|list|olist|h\d)\b[^\]]*\]/g, '\n')
     .replace(/\[\/?[a-z][^\]]*\]/gi, '')
     .split('\n');
-  return new Set(
-    lines.flatMap((line) => {
-      const name = CHANGE_LINE.exec(line)?.[1];
-      return name ? [nameKey(name)] : [];
-    }),
-  );
+
+function nameIn(line: string): string {
+  const name = CHANGE_LINE.exec(line)?.[1];
+  return name ? nameKey(name) : '';
 }
 
 function publishedOn({ title, postedAt }: Post): string {
@@ -80,7 +81,8 @@ export function selectUpdates({
   return posts
     .toSorted((a, b) => b.postedAt.getTime() - a.postedAt.getTime())
     .flatMap((post) => {
-      const names = [...changedNames(post.contents)];
+      const lines = linesOf(post.contents);
+      const names = [...new Set(lines.map(nameIn))];
       const changedHeroes = names.flatMap((name) => heroByName.get(name) ?? []);
       const itemCount = names.filter((name) => items.has(name) && !heroByName.has(name)).length;
       const isAnnouncement = post.isPatch && !TITLE_DATE.test(post.title);
@@ -96,6 +98,10 @@ export function selectUpdates({
           url: post.url,
           heroes: changedHeroes,
           itemCount,
+          hasOtherChanges: lines.some((line) => {
+            const name = nameIn(line);
+            return LISTED_LINE.test(line) && !heroByName.has(name) && !items.has(name);
+          }),
         },
       ];
     })
@@ -105,7 +111,9 @@ export function selectUpdates({
 const count = (amount: number, unit: string, units: string) =>
   amount === 0 ? [] : [`${amount} ${amount === 1 ? unit : units}`];
 
-export function describeUpdate({ title, heroes, itemCount }: Pick<GameUpdate, 'title' | 'heroes' | 'itemCount'>): string {
+export function describeUpdate({ title, heroes, itemCount, hasOtherChanges }: GameUpdate): string {
   const counts = [...count(itemCount, 'item', 'items'), ...count(heroes.length, 'hero', 'heroes')];
-  return counts.length === 0 ? title : `${counts.join(' and ')} changed`;
+  if (counts.length === 0) return title;
+  const changes = `${counts.join(' and ')}${hasOtherChanges ? ', plus other changes' : ''}`;
+  return EVERYDAY_TITLE.test(title) ? `Changes to ${changes}` : `${title}: ${changes}`;
 }

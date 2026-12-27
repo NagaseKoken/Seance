@@ -54,8 +54,9 @@ test('leaves out heroes nobody can play', () => {
   expect(Object.keys(parseAbilities({ heroes, abilities: [...fillers, ability('first')] }))).toEqual(['7']);
 });
 
-test('fails when an ability of a hero is missing', () => {
-  expect(() => parseAbilities({ heroes: [hero()], abilities: fillers })).toThrow();
+test('leaves out a hero with missing abilities and keeps the others', () => {
+  const heroes = [hero(), hero({ id: 8, items: { signature1: 'first' } }), hero({ id: 9, items: { ...hero().items, signature4: 'unknown' } })];
+  expect(Object.keys(parseAbilities({ heroes, abilities: [...fillers, ability('first')] }))).toEqual(['7']);
 });
 
 test('turns the description into short plain text without icons, keys and wrong capitals', () => {
@@ -93,8 +94,8 @@ test('shows damage, range, duration and cooldown, and hides zero and placeholder
   ]);
 });
 
-test('hides ranges that only mean everywhere', () => {
-  const AbilityCastRange = { value: '500m', label: 'Cast Range', postfix: 'm', css_class: 'range' };
+test.each(['500m', '1m'])('hides the placeholder range %s', (value) => {
+  const AbilityCastRange = { value, label: 'Cast Range', postfix: 'm', css_class: 'range' };
   expect(parseFirst({ properties: { AbilityCastRange } }).stats).toEqual([]);
 });
 
@@ -140,5 +141,15 @@ test('words the upgrades from their text, or from the changed values when there 
       { property_upgrades: [] },
     ],
   });
-  expect(upgrades).toEqual(['+1 charge', '-10s cooldown, slow targets by 28%', '+25.2 damage per second and +2m radius']);
+  expect(upgrades).toEqual([
+    { tier: 1, text: '+1 charge' },
+    { tier: 2, text: '-10s cooldown, slow targets by 28%' },
+    { tier: 3, text: '+25.2 damage per second and +2m radius' },
+  ]);
+});
+
+test('keeps the number of each upgrade when an earlier one has no text', () => {
+  expect(parseFirst({ description: { desc: 'Hits.', t2_desc: '+1s Duration' } }).upgrades).toEqual([
+    { tier: 2, text: '+1s duration' },
+  ]);
 });

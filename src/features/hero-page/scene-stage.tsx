@@ -96,7 +96,11 @@ export function SceneStage({
         {children}
         <h2 className="sr-only">Abilities</h2>
         <AbilityPicker abilities={abilities} chosen={chosen} hasChosen={hasChosen} onChoose={choose} />
-        {ability && <AbilityDetails ability={ability} />}
+        {ability ? (
+          <AbilityDetails ability={ability} />
+        ) : (
+          <p className="mt-4 text-[21px]">The abilities are not known yet.</p>
+        )}
       </div>
     </section>
   );

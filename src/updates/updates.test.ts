@@ -32,20 +32,27 @@ test('counts each changed item and hero once, event items included', () => {
     summaries(
       '[p][u]Street Brawl Hotfix:[/u][/p][p][/p][p]- Seraphim Wings: No longer grants damage reduction[/p][p]- Echo Shard: Enhanced version[/p][p]- Echo Shard: Cooldown[/p][p]- Bebop: Sticky Bomb - 1% to 1.3%[/p][p]- Bebop: Sticky Bomb - 2.5% to 3.25%[/p][p]- Doorman: Doorway - 45s to 30s[/p][p]- Rat King: Rule, Ratannia! - 9s to 7s[/p]',
     ),
-  ).toEqual(['2 items and 3 heroes changed']);
+  ).toEqual(['Changes to 2 items and 3 heroes']);
 });
 
 test('reads patches written as plain lines and as lists', () => {
   expect(summaries('[b]Items:[/b]\n- Hunter’s Aura: Bullet resist\n\n[b]Heroes:[/b]\n- Mo & Krill: Burrow - Slower')).toEqual([
-    '1 item and 1 hero changed',
+    'Changes to 1 item and 1 hero',
   ]);
-  expect(summaries('[list][*]Haze: Fixation[*][b]Apollo[/b]: Riposte[/list]')).toEqual(['2 heroes changed']);
+  expect(summaries('[list][*]Haze: Fixation[*][b]Apollo[/b]: Riposte[/list]')).toEqual(['Changes to 2 heroes']);
 });
 
 test('does not count map changes, notes, or heroes named in the middle of a line', () => {
   expect(
     summaries('[p]- Mid-Boss: Drop time[/p][p]-- Note: Six tracks[/p][p]- Gun damage up (except for Haze)[/p][p]Haze: a story[/p][p]- Echo Shard: Cost[/p]'),
-  ).toEqual(['1 item changed']);
+  ).toEqual(['Changes to 1 item, plus other changes']);
+});
+
+test('says when a post changes more than the heroes it names, and which mode it is about', () => {
+  const general = '[p]- Base health increased by 25[/p][p]- Haze: Fixation[/p]';
+  expect(summaries(general)).toEqual(['Changes to 1 hero, plus other changes']);
+  const hotfix = post({ title: 'Street Brawl Hotfix - 12-19-2026' });
+  expect(read([hotfix]).map(describeUpdate)).toEqual(['Street Brawl Hotfix: 1 hero']);
 });
 
 test('uses the date in the title, or else the day it was posted where Valve is', () => {
@@ -74,7 +81,7 @@ test('shows a patch that changes no hero or item only when its title says what i
 
 test('shows an untagged post when it changes heroes', () => {
   const updates = read([post({ title: 'Halloween 2026 + Gameplay Update', tags: undefined })]);
-  expect(updates.map(describeUpdate)).toEqual(['1 hero changed']);
+  expect(updates.map(describeUpdate)).toEqual(['Halloween 2026 + Gameplay Update: 1 hero']);
 });
 
 test('shows the newest four, newest first', () => {

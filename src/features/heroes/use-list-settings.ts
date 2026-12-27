@@ -11,16 +11,15 @@ function subscribe(listener: () => void) {
 }
 
 export function useListSettings() {
-  const settings = readSettings(
-    useSyncExternalStore(
-      subscribe,
-      () => window.location.search,
-      () => '',
-    ),
+  const search = useSyncExternalStore(
+    subscribe,
+    () => window.location.search,
+    () => null,
   );
+  const settings = readSettings(search ?? '');
   const change = (changes: Partial<ListSettings>) => {
     window.history.replaceState(null, '', `${window.location.pathname}${writeSettings({ ...settings, ...changes })}`);
     listeners.forEach((notify) => notify());
   };
-  return { settings, change };
+  return { settings, addressRead: search !== null, change };
 }

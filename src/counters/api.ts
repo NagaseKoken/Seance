@@ -1,8 +1,10 @@
 import { z } from 'zod';
-import { request } from '@/stats/api';
+import { filledList, request } from '@/stats/api';
 import type { Window } from '@/stats/window';
 
-const itemGames = z.array(z.object({ item_id: z.number(), bucket: z.number(), wins: z.number(), matches: z.number().positive() }));
+const itemGames = filledList(
+  z.object({ item_id: z.number(), bucket: z.number(), wins: z.number(), matches: z.number().positive() }),
+);
 
 export type ItemGames = z.infer<typeof itemGames>[number];
 

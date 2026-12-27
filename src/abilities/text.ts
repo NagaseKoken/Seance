@@ -1,5 +1,6 @@
 import { toPlainText } from '@/catalog/plain-text';
 import { formatMeasure, measure, tidyDecimals } from './amount';
+import type { Upgrade } from '.';
 import type { RawAbility } from './schema';
 
 const LONGEST_DESCRIPTION = 185;
@@ -103,10 +104,12 @@ function describeChanges({ properties, upgrades }: RawAbility, tier: number): st
     .join(', ');
 }
 
-export function readUpgrades(raw: RawAbility, names: readonly string[]): string[] {
+export function readUpgrades(raw: RawAbility, names: readonly string[]): Upgrade[] {
   return TIERS.flatMap((tier) => {
     const written = linesOf(raw.description[`t${tier}_desc`] ?? '').map(tidyUpgrade).filter(Boolean).join(', ');
     const text = written || describeChanges(raw, tier);
-    return text ? startSentences(toLowerWordsExcept(inPlainWords(text), names)).replace(/ & (?=[a-z\d+-])/g, ' and ') : [];
+    if (!text) return [];
+    const worded = startSentences(toLowerWordsExcept(inPlainWords(text), names)).replace(/ & (?=[a-z\d+-])/g, ' and ');
+    return [{ tier, text: worded }];
   });
 }
