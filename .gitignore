@@ -1,9 +1,14 @@
+# Kept on this computer only
+/design/
+/advisor/
+
 # Secrets and keys
-.env
-.env.*
+.env*
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Installed packages
 node_modules/
@@ -12,13 +17,21 @@ venv/
 __pycache__/
 *.pyc
 
-# Build output
+# Built website and tools
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
 dist/
 build/
 out/
-.next/
 .cache/
+
+# Test results
 coverage/
+test-results/
+playwright-report/
+blob-report/
 
 # Logs
 *.log

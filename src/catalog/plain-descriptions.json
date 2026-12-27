@@ -1,0 +1,782 @@
+{
+  "Close Quarters": {
+    "plain": "You hit harder with your gun when enemies are close.",
+    "text": "Deal additional Weapon Damage when in close range to your target.",
+    "labels": ["Close Range", "Melee Resist", "Weapon Damage"]
+  },
+  "Extended Magazine": {
+    "plain": "Bigger magazine and a little more gun damage.",
+    "text": "",
+    "labels": ["Max Ammo", "Weapon Damage"]
+  },
+  "Extra Charge": {
+    "plain": "More uses of abilities that have charges.",
+    "text": "",
+    "labels": ["Bonus Ability Charges", "Bonus Spirit Power for Charged Abilities"]
+  },
+  "Extra Health": {
+    "plain": "More health.",
+    "text": "",
+    "labels": ["Bonus Health"]
+  },
+  "Extra Regen": {
+    "plain": "You slowly heal all the time.",
+    "text": "",
+    "labels": ["Health Regen", "Out of Combat Regen"]
+  },
+  "Extra Spirit": {
+    "plain": "Your abilities are a little stronger.",
+    "text": "",
+    "labels": ["Spirit Power"]
+  },
+  "Extra Stamina": {
+    "plain": "More dashes, and they come back faster.",
+    "text": "",
+    "labels": ["Stamina", "Stamina Recovery"]
+  },
+  "Golden Goose Egg": {
+    "plain": "Earns extra souls while you stay alive, but you do less damage.",
+    "text": "Gain souls over time, as long as you are alive. Hatch the egg, gaining souls and permanent buffs. The value of the egg grows the longer you hold onto it. Gain a permanent buff per 80 Souls accrued when hatched.",
+    "labels": ["Damage Penalty", "Out of Combat Regen", "Soul Value per Minute", "Sprint Speed"]
+  },
+  "Grit": {
+    "plain": "Use it for a short shield.",
+    "text": "Gain a Barrier for a short duration.",
+    "labels": ["Barrier", "Barrier Duration", "Cooldown", "Out of Combat Regen"]
+  },
+  "Headshot Booster": {
+    "plain": "Your next headshot on a hero does extra damage, then recharges.",
+    "text": "Your next headshot against an enemy Hero deals bonus weapon damage.",
+    "labels": ["Bonus Health", "Cooldown", "Head Shot Bonus Damage"]
+  },
+  "Healing Rite": {
+    "plain": "Slowly heals you or a teammate. Taking damage stops it.",
+    "text": "Grant Regen and Sprint Speed to the target. Gets dispelled if you take damage from enemy players or objectives. Can be self-cast.",
+    "labels": ["Cast Range", "Cooldown", "Regen Duration", "Sprint Speed", "Total HP Regen"]
+  },
+  "High-Velocity Rounds": {
+    "plain": "Bullets fly faster, so moving targets are easier to hit.",
+    "text": "",
+    "labels": ["Bullet Velocity", "Weapon Damage"]
+  },
+  "Melee Lifesteal": {
+    "plain": "Your next melee hit heals you, then recharges.",
+    "text": "Your next Melee attack heals you. This heal is 30% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.",
+    "labels": ["Cooldown", "Heal on Melee Hit", "Melee Damage"]
+  },
+  "Monster Rounds": {
+    "plain": "More damage to troopers and camps, and they hurt you less.",
+    "text": "",
+    "labels": ["Bullet Resist vs. NPCs", "Out of Combat Regen", "Weapon Damage vs. NPCs"]
+  },
+  "Mystic Burst": {
+    "plain": "Your next strong ability does extra damage, then recharges.",
+    "text": "Charges up over time with bonus spirit damage, causing abilities dealing more than 80 damage to deal additional damage.",
+    "labels": ["Bonus Damage", "Charge-Up Time"]
+  },
+  "Mystic Expansion": {
+    "plain": "One ability reaches further and covers more ground.",
+    "text": "Imbue an ability to increase its range and effect radius.",
+    "labels": ["Ability Range"]
+  },
+  "Mystic Regeneration": {
+    "plain": "Hitting heroes with abilities heals you over time.",
+    "text": "Dealing spirit damage to enemy Heroes grants you Bonus regeneration. Stacks when dealing damage to different heroes.",
+    "labels": ["Bonus Health", "Regeneration", "Regeneration Duration"]
+  },
+  "Rapid Rounds": {
+    "plain": "Your gun fires faster.",
+    "text": "",
+    "labels": ["Fire Rate"]
+  },
+  "Rebuttal": {
+    "plain": "A good parry heals you, hits back and makes you stronger for a moment.",
+    "text": "On a successful Parry against an enemy Hero, Heal yourself for the damage parried and returns that damage to the target, and temporarily gain increased damage.",
+    "labels": ["Bonus Damage", "Bonus Health", "Buff Duration", "Damage Parried as Heal", "Melee Resist", "Parry Cooldown"]
+  },
+  "Restorative Shot": {
+    "plain": "One bullet every few seconds heals you when it hits.",
+    "text": "Your next bullet will heal you based on what target you hit.",
+    "labels": ["Cooldown", "Healing From Heroes", "Healing From NPCs / Orbs", "Weapon Damage"]
+  },
+  "Rusted Barrel": {
+    "plain": "Pick an enemy to make them shoot slower and take more bullet damage.",
+    "text": "Target an enemy to reduce their Fire Rate and Bullet Resistance.",
+    "labels": ["Bonus Health", "Bullet Resist", "Cast Range", "Cooldown", "Damage", "Duration", "Fire Rate", "Sprint Speed"]
+  },
+  "Spirit Strike": {
+    "plain": "Your melee adds spirit damage and lowers spirit resist.",
+    "text": "When you perform a Light or Heavy Melee attack against a hero, deal extra spirit damage with the attack and reduce the target's Spirit Resist. Cooldown is 2x longer for Light Melee hits.",
+    "labels": ["Cooldown", "Duration", "Spirit Damage", "Spirit Resist"]
+  },
+  "Sprint Boots": {
+    "plain": "Run faster between fights.",
+    "text": "",
+    "labels": ["Out of Combat Regen", "Sprint Speed"]
+  },
+  "Active Reload": {
+    "plain": "Press reload again at the right moment to finish instantly and get a short boost.",
+    "text": "While reloading, pressing Reload during the highlighted portion will instantly finish your reload and grant you Fire Rate, Bullet Lifesteal and Move Speed.",
+    "labels": ["Bullet Lifesteal", "Cooldown", "Duration", "Fire Rate", "Max Ammo", "Move Speed"]
+  },
+  "Arcane Surge": {
+    "plain": "After a dash-jump, your next ability is bigger, longer and stronger.",
+    "text": "After you Dash-Jump, the next ability you use within 7s will have bonus Range, Duration, and Spirit Power.",
+    "labels": ["Ability Duration", "Ability Range", "Cast Window", "Cooldown", "Spirit Power", "Stamina", "Stamina Recovery"]
+  },
+  "Battle Vest": {
+    "plain": "Bullet resist, plus gun damage and fire rate while you are healthy.",
+    "text": "While you are above 65% health, gain weapon damage and bonus fire rate.",
+    "labels": ["Bullet Resist", "Fire Rate", "Out of Combat Regen", "Weapon Damage"]
+  },
+  "Bullet Lifesteal": {
+    "plain": "Your bullets heal you.",
+    "text": "",
+    "labels": ["Bonus Health", "Bullet Lifesteal", "Weapon Damage"]
+  },
+  "Bullet Resist Shredder": {
+    "plain": "Your abilities lower the target's bullet resist.",
+    "text": "Reduces Bullet Resist on enemies when you deal spirit damage.",
+    "labels": ["Bullet Resist", "Duration", "Weapon Damage"]
+  },
+  "Cold Front": {
+    "plain": "Release a ring of ice that damages and slows.",
+    "text": "Release an expanding ice blast that deals spirit damage and Slows targets it hits.",
+    "labels": ["Cooldown", "Damage", "Duration", "End Radius", "Move Speed", "Spirit Resist"]
+  },
+  "Compress Cooldown": {
+    "plain": "One ability comes back faster.",
+    "text": "Imbue an ability to reduce its Cooldown.",
+    "labels": ["Ability Cooldown Reduction"]
+  },
+  "Debuff Reducer": {
+    "plain": "Stuns, slows and other bad effects on you end sooner.",
+    "text": "Reduces the duration of all negative effects applied to you.",
+    "labels": ["Bonus Health", "Debuff Resist"]
+  },
+  "Duration Extender": {
+    "plain": "One ability lasts longer.",
+    "text": "Imbue an ability to increase its Duration.",
+    "labels": ["Ability Duration"]
+  },
+  "Enchanter's Emblem": {
+    "plain": "Spirit resist, plus spirit power and shorter cooldowns while healthy.",
+    "text": "While you are above 65% health, gain bonus Spirit and Cooldown Reduction.",
+    "labels": ["Ability Cooldown Reduction", "Out of Combat Regen", "Spirit Power", "Spirit Resist"]
+  },
+  "Enduring Speed": {
+    "plain": "Move faster, and slows affect you less.",
+    "text": "Reduces the effect of enemy Move Speed penalties.",
+    "labels": ["Move Speed", "Out of Combat Regen", "Slow Resist"]
+  },
+  "Fleetfoot": {
+    "plain": "Use it to run faster and shrug off slows for a few seconds.",
+    "text": "Gain bonus Move Speed and Slow Resistance. Removes the Move Speed penalty while shooting.",
+    "labels": ["Bullet Resist", "Cooldown", "Duration", "Move Speed", "Slide Distance", "Slow Resist", "Weapon Damage"]
+  },
+  "Guardian Ward": {
+    "plain": "Give yourself or a teammate a shield and a speed boost.",
+    "text": "Provide the target with a Barrier and temporary Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else.",
+    "labels": ["Ability Range", "Barrier", "Buff Duration", "Cast Range", "Cooldown", "Move Speed", "Out of Combat Regen"]
+  },
+  "Healbane": {
+    "plain": "Your spirit damage cuts the target's healing. If they die, you heal.",
+    "text": "Your spirit damage reduces the enemy's Incoming Healing. If an enemy hero dies under this effect, you receive a large heal.",
+    "labels": ["Duration", "Heal On Hero Kill", "Incoming Healing", "Spirit Power"]
+  },
+  "Healing Booster": {
+    "plain": "Your healing is stronger.",
+    "text": "Increases the effectiveness of your healing.",
+    "labels": ["Out of Combat Regen", "Outgoing Healing"]
+  },
+  "Improved Spirit": {
+    "plain": "Your abilities are stronger.",
+    "text": "",
+    "labels": ["Out of Combat Regen", "Spirit Power"]
+  },
+  "Intensifying Magazine": {
+    "plain": "The longer you keep firing, the harder you hit.",
+    "text": "Increases Weapon Damage as you continuously fire your weapon.",
+    "labels": ["Max Ammo", "Max Weapon Damage", "Time for Max Damage", "Weapon Damage"]
+  },
+  "Kinetic Dash": {
+    "plain": "After a dash-jump you shoot faster and get extra ammo.",
+    "text": "When you Dash-Jump you gain Fire Rate and bonus Ammo until your next reload. Lasts up to 7s.",
+    "labels": ["Cooldown", "Duration", "Fire Rate", "Stamina", "Stamina Recovery", "Temporary Ammo"]
+  },
+  "Long Range": {
+    "plain": "You hit harder when enemies are far away.",
+    "text": "Deal additional Weapon Damage when beyond a minimum distance from your target.",
+    "labels": ["Min. Distance", "Sprint Speed", "Weapon Damage", "Weapon Fall-off Range"]
+  },
+  "Melee Charge": {
+    "plain": "Your next heavy melee does more damage and reaches further.",
+    "text": "Your next Heavy Melee attack against an enemy deals increased damage.",
+    "labels": ["Bonus Heavy Damage", "Bullet Resist", "Cooldown", "Heavy Melee Distance", "Melee Damage"]
+  },
+  "Mystic Shot": {
+    "plain": "Your next bullet adds a burst of spirit damage, then recharges.",
+    "text": "Your next bullet deals bonus spirit damage.",
+    "labels": ["Cooldown", "Spirit Damage", "Spirit Power"]
+  },
+  "Mystic Slow": {
+    "plain": "Your abilities slow enemies.",
+    "text": "When the target takes spirit damage, they have their Move Speed reduced.",
+    "labels": ["Bonus Health", "Dash Distance", "Duration", "Move Speed", "Sprint Speed"]
+  },
+  "Mystic Vulnerability": {
+    "plain": "Your abilities make enemies weaker to spirit damage.",
+    "text": "When an enemy takes spirit damage, they have their spirit resist reduced.",
+    "labels": ["Duration", "Spirit Resist"]
+  },
+  "Opening Rounds": {
+    "plain": "Extra damage to enemies who are still above half health.",
+    "text": "Your attacks have additional Weapon Damage against enemies above 50% health.",
+    "labels": ["Bullet Velocity", "Spirit Power", "Weapon Damage"]
+  },
+  "Quicksilver Reload": {
+    "plain": "One ability also reloads your gun, hits harder and speeds up your fire.",
+    "text": "Your imbued ability charges up over time with bonus spirit damage, bonus fire rate, and reloads bullets on use.",
+    "labels": ["Bullets Reloaded", "Charge-Up Time", "Damage", "Fire Rate"]
+  },
+  "Reactive Barrier": {
+    "plain": "You get a shield when you are stunned, slept or silenced.",
+    "text": "Gain a Barrier when you are Stunned, Chained, Immobilized, Slept or Silenced.",
+    "labels": ["Barrier", "Cooldown", "Duration", "Out of Combat Regen"]
+  },
+  "Recharging Rush": {
+    "plain": "Landing a lot of gun damage gives back ability charges.",
+    "text": "Dealing significant weapon damage replenishes a charge for each of your charged abilities.",
+    "labels": ["Cooldown", "Damage Threshold", "Max Ammo", "Time Frame", "Weapon Damage"]
+  },
+  "Restorative Locket": {
+    "plain": "Fills up when nearby enemies use abilities. Use it to heal and get dashes back.",
+    "text": "When an enemy uses an ability within 32mm range from you, store one Restoration Stack. Consume all stacks to heal yourself and replenish up to 3 stamina based on how many stacks you have.",
+    "labels": ["Cooldown", "Heal Per Stack", "Max Stacks", "Max Stamina Restore", "Spirit Resist"]
+  },
+  "Return Fire": {
+    "plain": "Shoots back at anyone who damages you for a few seconds.",
+    "text": "Automatically fire a bullet towards any attacker who damages you with their abilities or weapon.",
+    "labels": ["Bullet Damage Returned", "Bullet Resist", "Cooldown", "Duration", "Spirit Damage Returned"]
+  },
+  "Slowing Bullets": {
+    "plain": "Keep hitting someone and your bullets slow them.",
+    "text": "Your bullets build up a Movement Slow on enemies.",
+    "labels": ["Buildup Per Shot", "Dash Distance", "Move Speed", "Slow Duration"]
+  },
+  "Slowing Hex": {
+    "plain": "Slows an enemy and locks their movement abilities.",
+    "text": "Slows movement of enemy target. Also Silences their movement-based items and abilities. Increases the target's gravity. Does not affect target's stamina usage.",
+    "labels": ["Cast Range", "Cooldown", "Dash Distance", "Duration", "Move Speed", "Sprint Speed"]
+  },
+  "Spirit Lifesteal": {
+    "plain": "Your abilities heal you.",
+    "text": "",
+    "labels": ["Bonus Health", "Spirit Lifesteal", "Spirit Power"]
+  },
+  "Spirit Sap": {
+    "plain": "Lowers an enemy's spirit power and spirit resist.",
+    "text": "Target an enemy to reduce their Spirit Resist and Spirit Power.",
+    "labels": ["Bonus Health", "Cast Range", "Cooldown", "Duration", "Spirit Power", "Spirit Resist"]
+  },
+  "Spirit Shielding": {
+    "plain": "You get a shield when you take a lot of spirit damage.",
+    "text": "Gain a Barrier whenever you take significant spirit damage from enemy Heroes in a small time frame.",
+    "labels": ["Barrier", "Barrier Duration", "Cooldown", "Damage Threshold", "Out of Combat Regen", "Spirit Resist", "Time Frame"]
+  },
+  "Spirit Shredder": {
+    "plain": "Your bullets make a target weaker to spirit damage and heal your team's spirit attacks.",
+    "text": "Your bullets apply a debuff that reduces the Spirit Resist of the target and grants you and your allies Spirit Lifesteal against them.",
+    "labels": ["Debuff Duration", "Spirit Lifesteal", "Spirit Resist"]
+  },
+  "Split Shot": {
+    "plain": "Use it to fire several bullets at once. Hitting many heroes makes you stronger.",
+    "text": "Make your weapon fire multishot. Hitting more than one Hero per attack will grant a stacking weapon damage bonus. Targets can only be hit once per multishot.",
+    "labels": ["Buff Duration", "Cooldown", "Max Stacks", "Stack Duration", "Weapon Damage per Stack", "Weapon Multishot"]
+  },
+  "Stalker": {
+    "plain": "Shooting up close leaves a wound that hurts over time and speeds you up.",
+    "text": "Dealing weapon damage at close range opens a wound and grants you bonus move speed. Wounded enemies take spirit damage over time, have reduced bullet resist, and are revealed through walls.",
+    "labels": ["Bonus Health", "Bullet Resist", "Close Range", "Cooldown", "Damage Per Second", "Debuff Duration", "Footstep Sound Distance", "Move Speed"]
+  },
+  "Suppressor": {
+    "plain": "Your abilities make enemies shoot slower.",
+    "text": "When you deal spirit damage to enemies, you also reduce their Fire Rate.",
+    "labels": ["Bullet Resist", "Duration", "Fire Rate", "Spirit Power"]
+  },
+  "Swift Striker": {
+    "plain": "Shoot faster and run faster.",
+    "text": "",
+    "labels": ["Fire Rate", "Sprint Speed", "Weapon Damage"]
+  },
+  "Titanic Magazine": {
+    "plain": "A much bigger magazine and more gun damage.",
+    "text": "",
+    "labels": ["Max Ammo", "Weapon Damage"]
+  },
+  "Trophy Collector": {
+    "plain": "Kills and assists make you faster and earn extra souls, even after you die.",
+    "text": "Whenever you score an assist or kill, gain extra sprint, ability range and passive soul generation. This effect stacks and persists through death.",
+    "labels": ["Ability Range", "Max Stacks", "Out of Combat Regen", "Souls per Minute", "Sprint Speed", "Weapon Damage vs. NPCs"]
+  },
+  "Weakening Headshot": {
+    "plain": "Headshots lower the target's bullet resist.",
+    "text": "Landing a Headshot reduces their Bullet Resist.",
+    "labels": ["Bonus Health", "Bullet Resist", "Cooldown", "Debuff Duration"]
+  },
+  "Weapon Shielding": {
+    "plain": "You get a shield when you take a lot of gun damage.",
+    "text": "Gain a Barrier whenever you take significant weapon damage from enemy Heroes in a small time frame.",
+    "labels": ["Barrier", "Barrier Duration", "Bullet Resist", "Cooldown", "Damage Threshold", "Out of Combat Regen", "Time Frame"]
+  },
+  "Alchemical Fire": {
+    "plain": "Throw a flask that burns an area and lowers bullet resist.",
+    "text": "Throw a flask that explodes on contact, creating an area that does increasing spirit damage per second and reduces enemy Bullet Resist. 50% less effective vs non-heroes.",
+    "labels": ["Bullet Resist", "Cooldown", "Damage Per Second", "Duration", "Max DPS", "Radius", "Spirit Power"]
+  },
+  "Ballistic Enchantment": {
+    "plain": "One ability reaches further, and hitting heroes with it raises your gun damage.",
+    "text": "Imbue an ability with increased range. Dealing damage with that ability grants you increased weapon damage per unique hero hit. Has reduced effect on non-heroes.",
+    "labels": ["Ability Range", "Duration", "Non-Hero Stack Limit", "Non-Hero Weapon Damage", "Weapon Damage per Stack"]
+  },
+  "Berserker": {
+    "plain": "The more damage you take, the harder your gun hits.",
+    "text": "Your Weapon Damage increases as you take sustained damage.",
+    "labels": ["Bullet Resist", "Damage taken to Stack", "Duration", "Max Stacks", "Weapon Damage per Stack"]
+  },
+  "Blood Tribute": {
+    "plain": "Switch it on to trade health for fire rate, speed and tougher defenses.",
+    "text": "Toggle: Continually sacrifice Health to improve fire rate, Debuff Resistance and Move Speed.",
+    "labels": ["Debuff Resist", "Fire Rate", "Health Drain", "Move Speed", "Out of Combat Regen", "Spirit Resist"]
+  },
+  "Bullet Resilience": {
+    "plain": "Bullets hurt you much less, and even less when you are low.",
+    "text": "When below 50% health, gain additional Bullet Resist.",
+    "labels": ["Bullet Resist", "Out of Combat Regen"]
+  },
+  "Burst Fire": {
+    "plain": "Hitting a hero gives you a short burst of fire rate and speed.",
+    "text": "Briefly gain Fire Rate and Move Speed when one of your bullets hits a hero.",
+    "labels": ["Cooldown", "Duration", "Fire Rate", "Move Speed", "Slide Distance"]
+  },
+  "Counterspell": {
+    "plain": "Parry an ability to block it, heal and get stronger.",
+    "text": "Your next parry protects you from the damage and effects of enemy abilities and items. On a successful spell parry heal and gain move speed and Spirit.",
+    "labels": ["Bonus Health", "Buff Duration", "Cooldown", "Healing", "Move Speed", "Spell Parry Duration", "Spirit Power"]
+  },
+  "Cultist Sacrifice": {
+    "plain": "Eat an enemy creature for bonus souls and a long buff.",
+    "text": "Target an enemy NPC and consume it for 170% Bonus Souls and grants a powerful long lasting buff.",
+    "labels": ["Ability Range", "Bonus Health", "Bullet Resist vs. NPCs", "Cooldown", "Duration", "Out of Combat Regen", "Weapon Damage", "Weapon Damage vs. NPCs"]
+  },
+  "Decay": {
+    "plain": "Drains an enemy's health over time and cuts most of their healing.",
+    "text": "Inflict damage over time to a target, dealing damage based on their current health. Decay's damage is non-lethal and does not apply item procs.",
+    "labels": ["Bleed Damage", "Bonus Health", "Cast Range", "Cooldown", "Duration", "Incoming Healing", "Spirit Power"]
+  },
+  "Disarming Hex": {
+    "plain": "An enemy cannot shoot for a few seconds.",
+    "text": "Disarms enemy target and reduces their Bullet Resist.",
+    "labels": ["Bonus Health", "Bullet Resist", "Cast Range", "Cooldown", "Duration", "Sprint Speed"]
+  },
+  "Dispel Magic": {
+    "plain": "Removes bad effects from you. If it removed any, you heal and speed up.",
+    "text": "Purge all non-ultimate negative effects currently applied to you. If any effects were removed, heal yourself and gain a move speed bonus. Cannot be used while Stunned or Slept.",
+    "labels": ["Buff Duration", "Cooldown", "Heal Amount", "Move Speed", "Spirit Resist"]
+  },
+  "Escalating Resilience": {
+    "plain": "Every bullet you land on a hero makes you harder to shoot.",
+    "text": "Grants Bullet Resist when your bullets hit a hero. Each shot can only grant one stack.",
+    "labels": ["Bonus Health", "Bullet Resist per Stack", "Max Ammo", "Max Bullet Resist", "Stack Duration", "Weapon Damage"]
+  },
+  "Express Shot": {
+    "plain": "Your next attack fires twice, faster and stronger.",
+    "text": "Your next attack will fire twice in quick succession with increased damage and velocity. This attack consumes extra ammo.",
+    "labels": ["Bullet Velocity", "Cooldown", "Extra Ammo Consumed", "Secondary Fire Weapon Damage", "Weapon Damage"]
+  },
+  "Fortitude": {
+    "plain": "A lot of health, and you heal quickly when nobody is hitting you.",
+    "text": "After not taking damage for a period, gain health regen. When you are above 75% health, you have bonus Move Speed.",
+    "labels": ["Bonus Health", "Max Health Regen", "Move Speed", "Restore Delay"]
+  },
+  "Fury Trance": {
+    "plain": "Trade your abilities for fire rate, speed and spirit resist for a few seconds.",
+    "text": "Grants Fire Rate, Spirit Resistance and Move Speed, and removes the Move Speed penalty while shooting, but Silences you and disables stamina usage and regeneration.",
+    "labels": ["Bonus Health", "Bullet Lifesteal", "Cooldown", "Duration", "Fire Rate", "Move Speed", "Spirit Resist", "Weapon Damage"]
+  },
+  "Greater Expansion": {
+    "plain": "All your abilities reach further and cover more ground.",
+    "text": "Increases the range and effect radius of your abilities and items.",
+    "labels": ["Ability Range", "Spirit Resist"]
+  },
+  "Headhunter": {
+    "plain": "Headshots on heroes do bonus damage, heal you and speed you up.",
+    "text": "Your next headshot against an enemy Hero deals bonus weapon damage, heal you, and briefly grants bonus move speed.",
+    "labels": ["Bonus Health", "Cooldown", "Head Shot Bonus Damage", "Heal Per Headshot", "Move Speed", "Move Speed Duration", "Weapon Damage"]
+  },
+  "Healing Nova": {
+    "plain": "Heals you and everyone near you.",
+    "text": "Heal yourself and nearby allies.",
+    "labels": ["Ability Range", "Cooldown", "Radius", "Regen Duration", "Spirit Power", "Total HP Regen"]
+  },
+  "Heroic Aura": {
+    "plain": "Protects nearby teammates from bullets. Use it to make everyone faster.",
+    "text": "Provides Bullet Resist to nearby friendly units. Provides move speed and fire rate to you and nearby allies. Minions get double value.",
+    "labels": ["Active Radius", "Bullet Resist", "Cooldown", "Duration", "Fire Rate", "Move Speed", "Radius", "Sprint Speed"]
+  },
+  "Hollow Point": {
+    "plain": "Big gun damage while you are healthy, and lowers the target's bullet resist.",
+    "text": "When you are above 65% health, deal additional Weapon Damage and your bullets reduce enemy Bullet Resist.",
+    "labels": ["Bonus Health", "Bullet Resist", "Debuff Duration", "Out of Combat Regen", "Weapon Damage"]
+  },
+  "Hunter's Aura": {
+    "plain": "Enemies near you shoot slower and take more bullet damage.",
+    "text": "Reduces nearby enemies' Bullet Resist and Fire Rate. If there is only one enemy hero nearby, this effect is doubled.",
+    "labels": ["Bonus Health", "Bullet Resist", "Fire Rate", "Radius", "Sprint Speed"]
+  },
+  "Knockdown": {
+    "plain": "Stuns an enemy after a short delay. Lasts longer if they are in the air.",
+    "text": "Apply a Stun after 2s. Stun duration is increased against airborne targets. Increases the target's gravity for the duration of the stun.",
+    "labels": ["Ability Range", "Bonus Health", "Cast Range", "Stun Duration"]
+  },
+  "Lifestrike": {
+    "plain": "Melee hits heal you a lot and slow the target.",
+    "text": "Your Melee Attack applies Movement Slow and heals you for a percentage of the Melee Damage dealt plus a fixed amount. This heal is 40% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.",
+    "labels": ["Bonus Health", "Cooldown", "Heal on Melee Hit", "Melee Damage", "Melee Hit Heal", "Move Speed", "Slow Duration"]
+  },
+  "Majestic Leap": {
+    "plain": "Jump high into the air with a shield.",
+    "text": "Launch yourself high into the air and grant yourself a Barrier. While in the air, you can use the active again to drop down faster. Cannot be used for 5s if attacked by enemy Hero.",
+    "labels": ["Air Control", "Barrier", "Barrier Duration", "Cooldown", "Interrupt Cooldown"]
+  },
+  "Metal Skin": {
+    "plain": "Bullets cannot hurt you for a few seconds.",
+    "text": "Become immune to bullets.",
+    "labels": ["Active Movespeed Penalty", "Bullet Resist", "Cooldown", "Dash Distance", "Duration", "Gravity Scale"]
+  },
+  "Point Blank": {
+    "plain": "Much more damage up close, and your bullets slow.",
+    "text": "When in close range to your target, gain Weapon Damage and your bullets apply a Movement Slow.",
+    "labels": ["Bonus Health", "Close Range", "Melee Resist", "Move Speed", "Slow Duration", "Weapon Damage"]
+  },
+  "Radiant Regeneration": {
+    "plain": "Using abilities in a fight heals you and speeds you up.",
+    "text": "While in-combat, Heal and gain bonus Movement Speed for a short duration when you cast an ability. Dealing spirit damage to enemy Heroes grants you Bonus regeneration. Stacks when dealing damage to different heroes.",
+    "labels": ["Bonus Health", "Cooldown", "Duration", "Healing on Ability Cast", "Move Speed", "Regeneration", "Regeneration Duration"]
+  },
+  "Rapid Recharge": {
+    "plain": "More ability charges, and they come back faster.",
+    "text": "",
+    "labels": ["Bonus Ability Charges", "Bonus Spirit Power for Charged Abilities", "Cooldown Reduction For Charged Abilities", "Faster Time Between Charges"]
+  },
+  "Rescue Beam": {
+    "plain": "Heal a teammate from range and pull them to safety.",
+    "text": "Heals a target allied hero and yourself for a percentage of Max Health. Once while healing, you can Pull the target towards you. Can be self-cast.",
+    "labels": ["Ability Range", "Cast Range", "Channel Duration", "Cooldown", "Heal Amount", "Move Speed", "Sprint Speed"]
+  },
+  "Shadow Weave": {
+    "plain": "Turn invisible, then open with extra gun damage.",
+    "text": "Become Stealthed. Whenever you take damage while Stealthed you get briefly revealed. Attacking or using an ability will end your stealth and start an ambush, temporarily granting you bonus Weapon Damage and Spirit Power.",
+    "labels": ["Ambush Duration", "Ambush Spirit Power", "Ambush Weapon Damage", "Invis Sprint Speed", "Out of Combat Regen", "Spot Radius", "Sprint Speed", "Stealth Duration", "Time to Full Ambush"]
+  },
+  "Sharpshooter": {
+    "plain": "Much more damage from far away, but you move slower.",
+    "text": "Deal additional Weapon Damage when beyond a minimum distance from your target.",
+    "labels": ["Bullet Velocity", "Min. Distance", "Move Speed", "Sprint Speed", "Weapon Damage", "Weapon Fall-off Range", "Weapon Zoom"]
+  },
+  "Silence Wave": {
+    "plain": "Sends out a wave that stops enemies using abilities.",
+    "text": "Launch an expanding projectile which Silences enemies for a short duration and deals impact damage. Silence does not interrupt channeling abilities.",
+    "labels": ["Bonus Health", "Cast Range", "Cooldown", "Damage", "Silence Duration"]
+  },
+  "Spirit Rend": {
+    "plain": "Your bullets stack up to make the target weaker to spirit damage.",
+    "text": "Your bullets apply a debuff that reduces the Spirit Resist of the target and grants you and your allies Spirit Lifesteal against them. Landing headshots against the target reduces their Spirit Resist further.",
+    "labels": ["Bonus Health", "Debuff Duration", "Max Frequency", "Max Stacks", "Spirit Lifesteal", "Spirit Resist", "Spirit Resist on Headshot"]
+  },
+  "Spirit Resilience": {
+    "plain": "Spirit damage hurts you much less, and even less when you are low.",
+    "text": "When below 50% health, gain additional Spirit Resist.",
+    "labels": ["Out of Combat Regen", "Spirit Resist"]
+  },
+  "Spirit Snatch": {
+    "plain": "Your melee steals spirit power and spirit resist.",
+    "text": "When you perform a Light or Heavy Melee attack against a hero, the attack deals extra spirit damage and steals Spirit Resist and Spirit Power. Effects are reduced by 30% for Light Melee hits.",
+    "labels": ["Bonus Health", "Cooldown", "Duration", "Melee Damage", "Spirit Damage", "Spirit Power Steal", "Spirit Resist Steal"]
+  },
+  "Stamina Mastery": {
+    "plain": "More dashes that come back faster.",
+    "text": "Allows an additional use of Air Jump or Air Dash before landing.",
+    "labels": ["Air Jump/Dash Distance", "Stamina", "Stamina Recovery"]
+  },
+  "Superior Cooldown": {
+    "plain": "All your abilities come back faster.",
+    "text": "Reduces the Cooldown of your abilities.",
+    "labels": ["Ability Cooldown Reduction", "Out of Combat Regen"]
+  },
+  "Superior Duration": {
+    "plain": "All your abilities last longer.",
+    "text": "Increases the duration of your abilities and items.",
+    "labels": ["Ability Duration", "Bullet Resist"]
+  },
+  "Surge of Power": {
+    "plain": "One ability is much stronger, and using it speeds you up.",
+    "text": "Imbue an ability with permanent Spirit Power. When that ability is used, gain bonus Move Speed and maintain full speed while attacking.",
+    "labels": ["Cooldown", "Fire Rate Bonus", "Imbued Ability Spirit Power", "Move Speed", "Move Speed Duration"]
+  },
+  "Tankbuster": {
+    "plain": "Strong abilities do extra damage based on the target's health.",
+    "text": "Charges up over time with bonus spirit damage, causing abilities dealing more than 165 damage to deal additional damage. Ignores Spirit Resistance.",
+    "labels": ["Bonus Health", "Charge-Up Time", "Current Health Bonus Damage", "Damage"]
+  },
+  "Tesla Bullets": {
+    "plain": "Some bullets shock the target and jump to nearby enemies.",
+    "text": "Your bullets have a chance to shock your target. The shock will jump to a nearby enemy.",
+    "labels": ["Jump Radius", "Max Frequency", "Max Jumps", "Proc Chance", "Shock Damage"]
+  },
+  "Torment Pulse": {
+    "plain": "Hurts the two closest enemies again and again.",
+    "text": "Periodically deals spirit damage to the closest two enemies nearby.",
+    "labels": ["Bonus Health", "Cooldown", "Melee Resist", "Pulse Damage", "Pulse Radius"]
+  },
+  "Toxic Bullets": {
+    "plain": "Your bullets cause bleeding, which drains health and cuts healing.",
+    "text": "Your bullets build up a Bleed on enemies, causing them to lose a percentage of their Max Health over time. Also reduces Incoming Healing on the bleeding target.",
+    "labels": ["Bleed Damage", "Buildup Per Shot", "Duration", "Incoming Healing"]
+  },
+  "Veil Walker": {
+    "plain": "Walk through a cosmic veil to go invisible, heal and speed up.",
+    "text": "Walking through a cosmic veil grants you Stealth, Heal and increased Move Speed.",
+    "labels": ["Bonus Health", "Cooldown", "Heal", "Invis Move Speed", "Invisibility Duration", "Spirit Power"]
+  },
+  "Warp Stone": {
+    "plain": "Teleport a short way forward and take less bullet damage.",
+    "text": "Teleport straight ahead, gaining Bullet Resist.",
+    "labels": ["Buff Duration", "Bullet Resist", "Cooldown", "Teleport Range"]
+  },
+  "Weighted Shots": {
+    "plain": "Heavy gun damage and slowing bullets, but you move slower.",
+    "text": "Your bullets build up a Movement Slow on enemies.",
+    "labels": ["Buildup Per Shot", "Dash Distance", "Debuff Resist", "Move Speed", "Slow Duration", "Stamina Recovery", "Weapon Damage"]
+  },
+  "Arctic Blast": {
+    "plain": "An ice blast that freezes enemies, then slows them.",
+    "text": "Release an expanding ice blast that deals spirit damage, Freezing and then Slowing targets it hits. Slowed targets have their stamina regen frozen",
+    "labels": ["Cooldown", "Damage", "End Radius", "Freeze Duration", "Spirit Resist"]
+  },
+  "Armor Piercer": {
+    "plain": "Some bullets go straight through enemies and ignore bullet resist.",
+    "text": "Your Bullets have a chance to become unavoidable, piercing through enemies and ignoring their Bullet Resistance.",
+    "labels": ["Bullet Velocity", "Proc Chance", "Weapon Damage"]
+  },
+  "Boundless Spirit": {
+    "plain": "A huge boost to spirit power.",
+    "text": "",
+    "labels": ["Bonus Health", "Out of Combat Regen", "Spirit Power"]
+  },
+  "Capacitor": {
+    "plain": "Fire a shock that badly slows someone and locks their movement items.",
+    "text": "Launch a projectile that deals damage, applies a strong slow that recovers over time, prevents Stamina usage and Silences their movement-based items and abilities. Your bullets have a chance to shock your target. The shock will jump to a nearby enemy.",
+    "labels": ["Cooldown", "Damage", "Fire Rate", "Jump Radius", "Max Frequency", "Max Jumps", "Max Move Speed", "Proc Chance", "Shock Damage", "Slow Duration"]
+  },
+  "Cheat Death": {
+    "plain": "When you would die, you stay alive for a few more seconds.",
+    "text": "When you would take lethal damage, instead become temporarily death immune and remove all non-stun debuffs. While death immune, you deal reduced damage and have reduced healing.",
+    "labels": ["Bonus Health", "Bullet Resist", "Cooldown", "Damage Reduction", "Death Immunity Duration", "Incoming Healing"]
+  },
+  "Colossus": {
+    "plain": "Grow huge, tougher and stronger in melee, and slow enemies around you.",
+    "text": "Grow larger in size, gaining bullet resist, spirit resist, and melee damage. Nearby enemies suffer from slow and have reduced dash speed.",
+    "labels": ["Base Health", "Bullet Resist", "Cooldown", "Duration", "Melee Damage", "Model Scale", "Move Speed", "Radius", "Spirit Resist", "Weapon Damage"]
+  },
+  "Crippling Headshot": {
+    "plain": "Headshots lower both resists and cut the target's healing.",
+    "text": "Landing a Headshot will reduce their Bullet, Spirit Resist, and Incoming Healing.",
+    "labels": ["Bonus Health", "Bullet Resist", "Debuff Duration", "Incoming Healing", "Spirit Resist"]
+  },
+  "Crushing Fists": {
+    "plain": "Melee hits stack up, weaken armor, and can stun.",
+    "text": "Your melee damage will restore ammo and apply a stacking bullet resist debuff on enemies. Heavy melee applies 2 stacks. If the target reaches max stacks, they will be stunned. Your next Heavy Melee attack against an enemy deals increased damage.",
+    "labels": ["Ammo", "Bonus Heavy Damage", "Bullet Resist", "Cooldown", "Debuff Duration", "Heavy Melee Distance", "Max Stacks", "Melee Damage", "Stun Duration"]
+  },
+  "Cursed Relic": {
+    "plain": "An enemy cannot shoot, cast or use items for a few seconds.",
+    "text": "Curses an enemy - interrupting, Silencing, Disarming, and preventing item usage. Removes all non-ultimate buffs. Your own Damage Output is reduced for the duration.",
+    "labels": ["Cast Range", "Cooldown", "Damage Penalty", "Duration"]
+  },
+  "Divine Barrier": {
+    "plain": "Clears bad effects from you or a teammate and adds a big shield.",
+    "text": "Remove all non-stun debuffs from the target and provide them with a Barrier and Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else.",
+    "labels": ["Ability Range", "Barrier", "Buff Duration", "Cast Range", "Cooldown", "Move Speed", "Out of Combat Regen"]
+  },
+  "Diviner's Kevlar": {
+    "plain": "Using your ultimate gives you a huge shield and spirit power.",
+    "text": "Upon casting an ultimate ability gain a Barrier and temporary Spirit Power.",
+    "labels": ["Ability Duration", "Barrier", "Buff Duration", "Cooldown", "Spirit Power", "Ultimate Cooldown Reduction"]
+  },
+  "Echo Shard": {
+    "plain": "Makes one ability ready again right away. Not for ultimates.",
+    "text": "Reset the cooldown of the imbued non-ultimate ability. This item's cooldown is increased by the cooldown of the imbued ability.",
+    "labels": ["Bullet Resist", "Fire Rate", "Imbued Ability Cooldown", "Spirit Resist"]
+  },
+  "Escalating Exposure": {
+    "plain": "Each ability hit makes the next ones hurt more.",
+    "text": "Dealing spirit damage applies a stacking Spirit Amp that increases your spirit damage to the target.",
+    "labels": ["Duration", "Max Frequency Per Target", "Max Stacks", "Spirit Amp per Stack", "Spirit Resist", "Spirit Resist On Spirit Damage"]
+  },
+  "Ethereal Shift": {
+    "plain": "Vanish for a few seconds. Nothing can hurt you.",
+    "text": "Instantly enter a void state and become Invulnerable for a short duration. Afterwards, gain a variety of temporary buffs:",
+    "labels": ["Buff Duration", "Cooldown", "Duration", "Move Speed", "Spirit Power", "Spirit Resist"]
+  },
+  "Focus Lens": {
+    "plain": "Silence an enemy, then part of the damage they took hits them again.",
+    "text": "Target an enemy to Silence them. A portion of all damage dealt during the silence gets applied to the target when the silence wears off.",
+    "labels": ["Cast Range", "Cooldown", "Damage On Expire", "Duration", "Fire Rate", "Resist Reduction Duration", "Spirit Power", "Spirit Resist"]
+  },
+  "Frenzy": {
+    "plain": "When your health gets low, you get much faster and shoot faster.",
+    "text": "While you are below 50% health, you gain stat bonuses for a duration and existing debuffs on you are reduced.",
+    "labels": ["Bonus Health", "Bullet Lifesteal", "Cooldown", "Debuff Resist", "Duration", "Fire Rate", "Move Speed"]
+  },
+  "Glass Cannon": {
+    "plain": "Huge gun damage for less health. Kills make you fire faster for good.",
+    "text": "Each hero kill grants permanent Fire Rate (up to a max of 8 times). Death results in the loss of 1 stack.",
+    "labels": ["Fire Rate per Kill", "Max Health", "Weapon Damage"]
+  },
+  "Healing Tempo": {
+    "plain": "Anyone you heal shoots and runs faster.",
+    "text": "Applying heal to yourself or an ally grants the target bonus fire rate and bonus move speed. Does not apply on innate Regen or passive Bullet/Spirit Lifesteals.",
+    "labels": ["Buff Duration", "Fire Rate", "Health Regen", "Move Speed", "Out of Combat Regen", "Outgoing Healing", "Spirit Resist"]
+  },
+  "Indomitable": {
+    "plain": "Blocks one attempt to lock you down and gives you a shield.",
+    "text": "The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed. When this happens, you gain a barrier and all your ability cooldowns get reduced by 20%.",
+    "labels": ["Barrier", "Bullet Resist", "Cooldown", "Duration", "Out of Combat Regen", "Spirit Resist"]
+  },
+  "Infuser": {
+    "plain": "For a few seconds, your abilities heal you a lot and hit harder.",
+    "text": "Gain Spirit Lifesteal and Spirit Power.",
+    "labels": ["Bonus Health", "Cooldown", "Duration", "Spirit Lifesteal", "Spirit Power", "Spirit Resist"]
+  },
+  "Inhibitor": {
+    "plain": "Your bullets lower the target's damage and healing.",
+    "text": "Your bullets build up to reduce the target's outgoing damage and apply healing reduction.",
+    "labels": ["Bonus Health", "Buildup Per Shot", "Damage Penalty", "Debuff Duration", "Incoming Healing", "Weapon Damage"]
+  },
+  "Juggernaut": {
+    "plain": "Fast, hard to slow, and people who shoot you fire slower.",
+    "text": "Enemies that shoot you have their Fire Rate slowed.",
+    "labels": ["Duration", "Fire Rate", "Health Regen", "Melee Resist", "Move Speed", "Slow Resist"]
+  },
+  "Leech": {
+    "plain": "Both your bullets and abilities heal you.",
+    "text": "Reduces the effect of enemy applied healing reduction.",
+    "labels": ["Bonus Health", "Bullet Lifesteal", "Spirit Lifesteal", "Spirit Power", "Weapon Damage"]
+  },
+  "Lightning Scroll": {
+    "plain": "Your ultimate stuns and shocks enemies a moment later.",
+    "text": "Damage from your ultimate applies a stun and deals bonus spirit damage after a short delay. This effect can only trigger once per target per ultimate. Mystic Slow effects",
+    "labels": ["Bonus Health", "Damage", "Delay Before Effect", "Move Speed on Spirit Damage", "Sprint Speed", "Stun Duration"]
+  },
+  "Lucky Shot": {
+    "plain": "Some bullets do massive bonus damage.",
+    "text": "Your bullets have a chance to be empowered, causing them to deal bonus weapon damage on hit. Bonus damage cannot Crit.",
+    "labels": ["Bonus Weapon Damage", "Max Ammo", "Proc Chance"]
+  },
+  "Magic Carpet": {
+    "plain": "Fly away on a carpet.",
+    "text": "Summon a Magic Carpet that will fly you away. While flying you are immune to slows and doing any action will dismiss the carpet. Cannot use abilities while the carpet is being summoned.",
+    "labels": ["Ability Duration", "Air Control", "Bonus Fly Speed", "Bonus Health", "Duration", "Gravity Scale", "Spirit Power", "Summon Duration"]
+  },
+  "Mercurial Magnum": {
+    "plain": "One ability reloads your gun and gives your bullets spirit damage.",
+    "text": "Your imbued ability charges up over time with bonus spirit damage, bonus fire rate, and reloads bullets on use. Until your next reload, your bullets deal bonus spirit damage based on your Spirit Power.",
+    "labels": ["Base Bullet Damage", "Bullets Reloaded", "Charge-Up Time", "Damage", "Fire Rate", "Max Ammo", "Spirit Power"]
+  },
+  "Mystic Reverb": {
+    "plain": "One ability heals you, slows, and hits everyone near the target a moment later.",
+    "text": "Imbue an ability with Lifesteal and to apply slow on a hit target and deal an additional percentage of the damage dealt to enemies around the target after a short delay.",
+    "labels": ["Cooldown", "Damage", "Delay Duration", "Imbued Lifesteal", "Move Speed", "Radius", "Spirit Lifesteal"]
+  },
+  "Phantom Strike": {
+    "plain": "Teleport to an enemy, slow them and stop them shooting.",
+    "text": "Teleport to an enemy target and pull them to the ground. Dealing damage, Move speed reduction and Disarm.",
+    "labels": ["Cast Range", "Cooldown", "Debuff Duration", "Impact Damage", "Move Speed", "Spirit Power", "Weapon Damage"]
+  },
+  "Plated Armor": {
+    "plain": "Some bullets bounce off you and do nothing.",
+    "text": "Gain a chance to either deflect incoming bullets, preventing all weapon damage or prevent all on-hit effects from bullets.",
+    "labels": ["Bonus Health", "Deflection Percent", "On-Hit Prevention Percent"]
+  },
+  "Refresher": {
+    "plain": "All your abilities are ready again at once.",
+    "text": "Reset the cooldown of all your abilities and restore all your charges.",
+    "labels": ["Cooldown"]
+  },
+  "Ricochet": {
+    "plain": "Your bullets bounce to other enemies near your target.",
+    "text": "Your bullets will ricochet on enemies near your target, applying any bullet procs and dealing a percentage of the original damage.",
+    "labels": ["Fire Rate", "Ricochet Damage", "Ricochet Range", "Ricochet Targets"]
+  },
+  "Scourge": {
+    "plain": "Put a burning aura on a teammate that hurts enemies near them.",
+    "text": "Apply Spirit Resist, Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health. Existing debuffs on the target are reduced. Can be self cast.",
+    "labels": ["Bonus Health", "Cast Range", "Cooldown", "Debuff Resist", "Duration", "Max Health per second", "Radius", "Spirit Resist"]
+  },
+  "Silencer": {
+    "plain": "Hit someone enough and they cannot use abilities for a moment.",
+    "text": "Your bullets build up to a Silence. Victims are immune to the build up for 10s after silence expires. Your bullets reduce the target's outgoing spirit damage.",
+    "labels": ["Buildup Per Shot", "Debuff Duration", "Immunity Duration", "Silence Duration", "Spirit Damage Reduction", "Spirit Resist"]
+  },
+  "Siphon Bullets": {
+    "plain": "Your bullets steal health from the target for a while.",
+    "text": "Your bullets temporarily steal Max HP from enemies. Enemies regain their stolen health when the debuff expires.",
+    "labels": ["Bullet Resist", "Max Frequency", "Max HP Steal", "Steal Duration", "Weapon Damage"]
+  },
+  "Spellbreaker": {
+    "plain": "The next big spirit hit on you does far less.",
+    "text": "The next instance of high spirit damage you take is significantly reduced.",
+    "labels": ["Bonus Health", "Cooldown", "Damage Threshold", "Debuff Resist", "Spirit Damage Reduction", "Spirit Resist"]
+  },
+  "Spellslinger": {
+    "plain": "Every ability you cast makes your gun faster.",
+    "text": "While in-combat whenever you cast an ability or item, gain a stacking buff that improves fire rate and reload speed. Each stack refreshes the duration.",
+    "labels": ["Ability Cooldown Reduction", "Buff Duration", "Fire Rate", "Max Stacks", "Reload Time"]
+  },
+  "Spirit Burn": {
+    "plain": "Big ability damage sets the enemy on fire and stops most of their healing.",
+    "text": "Dealing significant spirit damage to an enemy within 5s causes an explosion dealing damage and a burn to that enemy. While burning, enemies take damage over time and receive reduced healing. The cooldown is per enemy, so each target can only be burned once per cooldown. Deals half-damage on non-heroes.",
+    "labels": ["Ability Range", "Damage Per Second", "Damage Threshold", "Debuff Duration", "Explosion Damage", "Immunity Duration", "Incoming Healing"]
+  },
+  "Spiritual Overflow": {
+    "plain": "Shooting heroes charges you up with fire rate, spirit power and healing.",
+    "text": "Gain bonus Fire Rate, Spirit Power and Spirit Lifesteal by charging up when shooting heroes.",
+    "labels": ["Ability Duration", "Bonus Health", "Buildup Per Shot", "Duration", "Fire Rate", "Spirit Lifesteal", "Spirit Power"]
+  },
+  "Transcendent Cooldown": {
+    "plain": "All abilities and items come back faster.",
+    "text": "Reduces the Cooldown of your abilities and items.",
+    "labels": ["Ability Cooldown Reduction", "Item Cooldown Reduction", "Out of Combat Regen"]
+  },
+  "Unstoppable": {
+    "plain": "For a few seconds nothing can stun, silence or stop you.",
+    "text": "Temporarily suppress negative status effects and become immune to Stun, Silence, Sleep, Root, and Disarm. Cannot be used while Stunned or Slept.",
+    "labels": ["Bonus Health", "Cooldown", "Debuff Resist", "Duration"]
+  },
+  "Vampiric Burst": {
+    "plain": "A short burst of heavy bullet healing and fire rate.",
+    "text": "Grants Lifesteal, Fire Rate, and Ammo. This added Ammo is not limited by your max magazine size.",
+    "labels": ["Ammo", "Bonus Health", "Bullet Lifesteal", "Bullet Resist", "Cooldown", "Duration", "Fire Rate", "Weapon Damage"]
+  },
+  "Vortex Web": {
+    "plain": "Pulls enemies together and slows them.",
+    "text": "Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly.",
+    "labels": ["Ability Range", "Capture Radius", "Cooldown", "Dash Distance", "Duration", "Move Speed", "Sprint Speed", "Tether Duration"]
+  },
+  "Witchmail": {
+    "plain": "Getting hit by abilities brings your own back sooner.",
+    "text": "Taking heavy hits of spirit damage from an enemy reduces a random ability cooldown.",
+    "labels": ["Cooldown", "Cooldown Reduction per Hit", "Damage Threshold", "Spirit Power", "Spirit Resist"]
+  }
+}
