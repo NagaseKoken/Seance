@@ -1,0 +1,2236 @@
+{
+  "citadel_ability_bull_heal": {
+    "fingerprint": "b451df07",
+    "hits": [
+      {
+        "label": "Drain",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ]
+  },
+  "citadel_ability_bull_charge": {
+    "fingerprint": "6f23ec66",
+    "hits": [{ "label": "Charge hit", "type": "spirit", "flat": "Damage" }],
+    "boosts": [{ "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "after charging into a hero", "fromTier": 3 }]
+  },
+  "citadel_ability_passive_beefy": {
+    "fingerprint": "64bf254c",
+    "boosts": [{ "stat": "health", "amount": "BonusMaxHealth", "isOnByDefault": { "attacking": true, "defending": true }, "fromTier": 1 }]
+  },
+  "citadel_ability_bull_leap": { "fingerprint": "962939e5", "hits": [{ "label": "Impact", "type": "spirit", "flat": "Damage" }] },
+  "ability_fencer_throwblade": {
+    "fingerprint": "9a110572",
+    "hits": [
+      { "label": "Explosion", "type": "spirit", "flat": "Damage" },
+      { "label": "Second explosion from recast", "type": "spirit", "flat": "Damage", "when": "recast in time", "fromTier": 3 }
+    ],
+    "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "when": "after casting", "fromTier": 1 }],
+    "isUnsure": true,
+    "note": "The second cast from upgrade 3 is taken to do full damage again."
+  },
+  "ability_fencer_riposte": {
+    "fingerprint": "b27e2464",
+    "hits": [{ "label": "Counterattack", "type": "spirit", "flat": "Damage", "when": "after deflecting an attack" }]
+  },
+  "ability_fencer_lunge": {
+    "fingerprint": "07759d38",
+    "hits": [
+      {
+        "label": "Perfect stab",
+        "type": "spirit",
+        "flat": "PerfectDamage",
+        "times": "MaxStabs",
+        "when": "released in the perfect window"
+      },
+      {
+        "label": "Held stab",
+        "type": "spirit",
+        "flat": "MaxDamageBeforePerfect",
+        "times": "MaxStabs",
+        "when": "held but missed the perfect window",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Quick stab",
+        "type": "spirit",
+        "flat": "BaseDamage",
+        "times": "MaxStabs",
+        "when": "released early",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [{ "stat": "bulletResist", "amount": "BulletResist", "when": "during the lunges", "fromTier": 2 }]
+  },
+  "ability_fencer_ultimate": {
+    "fingerprint": "93c53063",
+    "hits": [
+      { "label": "Slash", "type": "spirit", "flat": "ImpactDamage" },
+      { "label": "Delayed damage", "type": "spirit", "flat": "DelayedDamage" },
+      {
+        "label": "Low health bonus",
+        "type": "spirit",
+        "flat": "DelayedDamage",
+        "factor": { "kind": "percent", "amount": "BonusDamagePercent" },
+        "when": "enemy under 50% health",
+        "isOnByDefault": false,
+        "needsEnemyUnderHalfHealth": true
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "damageTaken",
+        "amount": { "property": "IncomingDamageReductionPercent", "times": -1 },
+        "to": "enemy",
+        "when": "enemy is in slow motion",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Bonus counted on the delayed damage only; the page and text do not say if the slash gets it."
+  },
+  "ability_baba_bubbling_brew": {
+    "fingerprint": "797fdffc",
+    "hits": [{ "label": "Burst", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "MaxStacks",
+        "when": "after stealing the most spirit",
+        "factor": { "kind": "percent", "amount": "StolenSpiritEffectiveness" }
+      },
+      {
+        "stat": "spirit",
+        "amount": { "property": "MaxStacks", "times": -1 },
+        "to": "enemy",
+        "when": "after stealing the most spirit"
+      },
+      { "stat": "spiritDamagePerBullet", "amount": "MagicDamagePerBullet", "when": "while holding stolen spirit" }
+    ],
+    "isUnsure": true,
+    "note": "Unknown how many bursts hit one enemy per cast. Assumes one burst of damage, full steal, bullet bonus once per shot."
+  },
+  "ability_baba_bench_run": {
+    "fingerprint": "f15583b8",
+    "hits": [
+      { "label": "Light kick", "type": "spirit", "flat": "MeleeSpiritDamage", "when": "light melee" },
+      { "label": "Ground pound", "type": "spirit", "flat": "HeavyMeleeSpiritDamage", "when": "heavy melee" }
+    ],
+    "boosts": [{ "stat": "meleeResist", "amount": "MeleeResist", "when": "while the legs are out" }],
+    "isUnsure": true,
+    "note": "One of each counted. Can be repeated for the full duration. Unclear if normal melee damage is also dealt."
+  },
+  "ability_baba_hexing_brew": {
+    "fingerprint": "98a0a747",
+    "hits": [
+      {
+        "label": "Burn",
+        "type": "spirit",
+        "flat": "DamagePerSecond",
+        "overTime": { "seconds": "BurnDuration", "every": 1, "isPerSecond": true },
+        "when": "thrown on the fire brew"
+      }
+    ],
+    "boosts": [
+      { "stat": "spiritResist", "amount": "SpiritResistReduction", "to": "enemy", "when": "hit by the fire brew" },
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "thrown on the barrier brew instead",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "ability_baba_ultimate_2": {
+    "fingerprint": "9a20cbae",
+    "hits": [{ "label": "Pigeon barrage", "type": "spirit", "flat": "BarrageMaxDamage", "when": "fully covered in bread" }]
+  },
+  "citadel_ability_uppercut": {
+    "fingerprint": "da36a26e",
+    "hits": [
+      { "label": "Uppercut", "type": "melee", "flat": "UppercutDamage" },
+      {
+        "label": "Landing blast",
+        "type": "spirit",
+        "flat": "LandingDamage",
+        "when": "another enemy lands next to the target",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [
+      { "stat": "gunDamage", "amount": "BuffBaseWeaponPct", "when": "after hitting a hero", "fromTier": 2 },
+      { "stat": "falloffRange", "amount": "BuffGunRangePercent", "when": "after hitting a hero", "fromTier": 2 },
+      { "stat": "fireRate", "amount": "BonusFireRate", "to": "enemy", "when": "after the landing" }
+    ]
+  },
+  "citadel_ability_sticky_bomb": {
+    "fingerprint": "d23fe6b3",
+    "hits": [
+      { "label": "Explosion", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Bonus from bomb hits",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "BonusDamagePctPerPlayerHit" },
+        "counter": "hits"
+      },
+      {
+        "label": "Bonus from bomb kills",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "BonusDamagePctPerPlayerKilled" },
+        "counter": "kills"
+      }
+    ],
+    "counters": [
+      { "id": "hits", "label": "Heroes hit by Sticky Bomb", "max": null },
+      { "id": "kills", "label": "Heroes killed by Sticky Bomb", "max": null }
+    ],
+    "isUnsure": true,
+    "note": "After many hits or kills, each new one counts half. The bonus is taken to raise the part from spirit power too."
+  },
+  "citadel_ability_hook": {
+    "fingerprint": "502273e6",
+    "hits": [{ "label": "Grab", "type": "melee", "flat": "Damage" }],
+    "boosts": [{ "stat": "gunDamage", "amount": "BulletAmp", "when": "against the grabbed enemy", "fromTier": 1 }],
+    "isUnsure": true,
+    "note": "Bonus applies only against the victim. It may multiply separately from other weapon damage."
+  },
+  "citadel_ability_bebop_laser_beam": {
+    "fingerprint": "a2d487b5",
+    "hits": [
+      {
+        "label": "Beam",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": "Interval", "isPerSecond": true }
+      }
+    ]
+  },
+  "ability_punkgoat_ult": {
+    "fingerprint": "07ff63d3",
+    "hits": [
+      { "label": "Slam", "type": "melee", "flat": "MeleeDamage" },
+      { "label": "Heavy slam", "type": "melee", "flat": "HeavyMeleeDamage", "fromTier": 3 },
+      { "label": "Shockwave", "type": "spirit", "flat": "Damage" }
+    ],
+    "isUnsure": true,
+    "note": "Assumes slam and shockwave both hit the target. Upgrade 3 swaps the light slam for the heavy one."
+  },
+  "ability_punkgoat_goatflip": {
+    "fingerprint": "88c67276",
+    "hits": [{ "label": "Ram", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "gunDamage", "amount": "WeaponDamageBurst", "when": "after hitting", "fromTier": 1 },
+      { "stat": "healthPercent", "amount": "MaxHealthBuffPct", "when": "after hitting", "fromTier": 3 }
+    ]
+  },
+  "ability_punkgoat_blasted": {
+    "fingerprint": "0d41970c",
+    "boosts": [{ "stat": "gunDamage", "amount": "BulletDamageAmp", "when": "Blasted is active and you hit the enemy with melee" }],
+    "counters": [
+      {
+        "id": "melees",
+        "label": "Heavy melee hits while Blasted",
+        "max": null,
+        "gives": { "stat": "health", "amount": "MaxHealthMelee" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "This makes the enemy take more bullet damage. Light melee gives less health, and the most stacks you can have is unconfirmed."
+  },
+  "ability_punkgoat_tether": {
+    "fingerprint": "1caaba9c",
+    "hits": [{ "label": "Yank", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResist", "when": "while enemies are chained", "fromTier": 1 },
+      { "stat": "spiritResist", "amount": "TechResist", "when": "while enemies are chained", "fromTier": 1 }
+    ],
+    "isUnsure": true,
+    "note": "Only the yank is counted. The game data also holds damage over time that the game text and the wiki do not mention."
+  },
+  "ability_nano_clustergrenade": {
+    "fingerprint": "530ae258",
+    "hits": [
+      { "label": "First bomb", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Later bombs",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "MultiHitPenaltyPercentage" },
+        "times": "GrenadeCount",
+        "skipsFirst": true
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "meleeResist",
+        "amount": "MeleeResistReduction",
+        "to": "enemy",
+        "when": "per bomb that hits",
+        "counter": "bombs",
+        "fromTier": 2
+      }
+    ],
+    "counters": [{ "id": "bombs", "label": "Bombs that hit", "max": "GrenadeCount", "start": 4 }],
+    "isUnsure": true,
+    "note": "The first bomb does full damage and every later one the lower share."
+  },
+  "ability_nano_dash": { "fingerprint": "9c0b57f9", "hits": [{ "label": "Slash", "type": "melee", "flat": "ImpactDamage" }] },
+  "ability_nano_catform": {
+    "fingerprint": "1ca31c7c",
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePercent", "when": "after 10 seconds as Ava", "fromTier": 3 }]
+  },
+  "ability_nano_shadow_pulse": { "fingerprint": "08189c66", "hits": [{ "label": "Blast", "type": "spirit", "flat": "Damage", "times": 2 }] },
+  "ability_unicorn_radiantblast": {
+    "fingerprint": "d9b39e1d",
+    "hits": [{ "label": "Flare", "type": "spirit", "flat": "FlareDamage" }],
+    "boosts": [{ "stat": "spiritDamagePerBullet", "amount": "Damage", "when": "against an enemy hit by the flare" }],
+    "isUnsure": true,
+    "note": "Light and heavy melee also trigger the bonus. No limit on how often is documented."
+  },
+  "ability_unicorn_prismaticguard": {
+    "fingerprint": "a5e66b50",
+    "hits": [
+      {
+        "label": "Shatter",
+        "type": "spirit",
+        "flat": "CombatBarrier",
+        "factor": { "kind": "percent", "amount": "BarrierDamagePercentage" },
+        "when": "the barrier is destroyed",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [{ "stat": "shield", "amount": "CombatBarrier", "when": "after casting" }]
+  },
+  "ability_unicorn_luminousstrike": {
+    "fingerprint": "8cc4ccec",
+    "hits": [{ "label": "Explosion", "type": "spirit", "flat": "ImpactDamage" }],
+    "boosts": [{ "stat": "fireRate", "amount": "FireRatePerStack", "when": "per stack", "counter": "daggers", "fromTier": 3 }],
+    "counters": [
+      {
+        "id": "daggers",
+        "label": "Radiant Daggers stacks",
+        "max": "BuffMaxStacks",
+        "gives": { "stat": "spiritDamage", "amount": "MagicIncreasePerStack" }
+      }
+    ]
+  },
+  "ability_unicorn_dazzlingorb": {
+    "fingerprint": "0c0ddc4c",
+    "hits": [
+      { "label": "Orb hit", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Return bounces",
+        "type": "spirit",
+        "flat": "Damage",
+        "times": 4,
+        "when": "another enemy is close enough to bounce between",
+        "isOnByDefault": false
+      }
+    ],
+    "isUnsure": true,
+    "note": "No source says how often the orb can return to the same enemy."
+  },
+  "ability_deadpack_chargeblast": {
+    "fingerprint": "5fc57dba",
+    "hits": [
+      { "label": "Missile explosion", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Other missiles",
+        "type": "spirit",
+        "flat": "Damage",
+        "times": 2,
+        "when": "enemy walks through the whole line",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Marked shot",
+        "type": "spirit",
+        "flat": "CoatedDamage",
+        "when": "charged shot on a marked enemy",
+        "counter": "marks"
+      }
+    ],
+    "counters": [{ "id": "marks", "label": "Marks on the enemy", "max": "MarksTotal", "start": 1 }],
+    "isUnsure": true,
+    "note": "Each charged shot uses one mark. How many missiles hit one enemy is our estimate."
+  },
+  "ability_deadpack_rocketeer": {
+    "fingerprint": "d1cee715",
+    "hits": [
+      { "label": "Dive explosion", "type": "spirit", "flat": "ExplosionDamage" },
+      { "label": "Dive explosion, weapon part", "type": "gun", "flat": "ExplosionBulletDamage" }
+    ]
+  },
+  "ability_deadpack_flamethrower": {
+    "fingerprint": "f60985f4",
+    "hits": [
+      {
+        "label": "Fuel spray",
+        "type": "gun",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      },
+      { "label": "Backblast", "type": "spirit", "flat": "ScorchDamage" }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "sprayed with fuel" },
+      { "stat": "meleeResist", "amount": "BulletResistReduction", "to": "enemy", "when": "sprayed with fuel" },
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "after the backblast hits", "fromTier": 2 }
+    ]
+  },
+  "ability_deadpack_ultimate": {
+    "fingerprint": "7081459b",
+    "hits": [
+      { "label": "Ground impact", "type": "spirit", "flat": "Damage" },
+      { "label": "Falling damage", "type": "spirit", "flat": "DamagePerMeter", "times": 43 },
+      {
+        "label": "Low health bonus on impact",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "BonusDamagePercent" },
+        "when": "enemy under 50% health",
+        "isOnByDefault": false,
+        "needsEnemyUnderHalfHealth": true
+      },
+      {
+        "label": "Low health bonus while falling",
+        "type": "spirit",
+        "flat": "DamagePerMeter",
+        "factor": { "kind": "percent", "amount": "BonusDamagePercent" },
+        "times": 43,
+        "when": "enemy under 50% health",
+        "isOnByDefault": false,
+        "needsEnemyUnderHalfHealth": true
+      }
+    ],
+    "isUnsure": true,
+    "note": "The height of the fall is our estimate. It is unclear if the low health bonus covers the falling part."
+  },
+  "drifter_blood_blast": {
+    "fingerprint": "fe2ef16c",
+    "hits": [
+      { "label": "Swipe", "type": "spirit", "flat": "BonusDamage" },
+      { "label": "Close range strike", "type": "melee", "flat": "Damage", "when": "within 8 m" },
+      { "label": "Close range heavy strike", "type": "melee", "flat": "DamageHeavyMelee", "when": "within 8 m", "fromTier": 3 }
+    ]
+  },
+  "drifter_shadow_mark": {
+    "fingerprint": "896ca831",
+    "hits": [
+      {
+        "label": "Bleed",
+        "type": "spirit",
+        "healthShare": { "percent": "DotHealthPercent", "of": "current" },
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "while marked", "fromTier": 1 },
+      { "stat": "meleeResist", "amount": "BulletResistReduction", "to": "enemy", "when": "while marked", "fromTier": 1 }
+    ]
+  },
+  "ability_drifter_hunger": {
+    "fingerprint": "95af0fd0",
+    "boosts": [
+      {
+        "stat": "allDamage",
+        "amount": "AmpDamagePercent",
+        "when": "the enemy has no allies close by",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ],
+    "counters": [
+      {
+        "id": "kills",
+        "label": "Isolated heroes killed",
+        "max": null,
+        "gives": { "stat": "gunDamage", "amount": "WeaponDmgPerIsolationKill" }
+      }
+    ]
+  },
+  "drifter_darkness": { "fingerprint": "d624f241" },
+  "citadel_ability_stomp": {
+    "fingerprint": "f13c8a57",
+    "hits": [{ "label": "Pulse", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after being hit", "fromTier": 2 },
+      { "stat": "meleeResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after being hit", "fromTier": 2 }
+    ]
+  },
+  "citadel_ability_void_sphere": { "fingerprint": "c95fb9e2" },
+  "citadel_ability_nikuman": { "fingerprint": "490c6a1e" },
+  "citadel_ability_self_vacuum": {
+    "fingerprint": "d56e27d5",
+    "hits": [
+      {
+        "label": "Singularity",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": "TickRate", "isPerSecond": true }
+      },
+      {
+        "label": "Max health damage",
+        "type": "spirit",
+        "healthShare": { "percent": "DPSPercentHealth", "of": "max" },
+        "overTime": { "seconds": "AbilityChannelTime", "every": "TickRate", "isPerSecond": true },
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_necro_hauntingskull": {
+    "fingerprint": "3032068c",
+    "hits": [
+      {
+        "label": "Deadhead bites",
+        "type": "spirit",
+        "flat": "Damage",
+        "times": "SkullCount",
+        "overTime": { "seconds": "SkullLifetime", "every": "TargetSearchDelayMin", "isPerSecond": false }
+      }
+    ],
+    "isUnsure": true,
+    "note": "The time between attacks is not documented. 1.5 seconds is a guess."
+  },
+  "ability_necro_zombiewall": { "fingerprint": "72b3a410", "hits": [{ "label": "Hands", "type": "spirit", "flat": "Damage" }] },
+  "ability_necro_fear": {
+    "fingerprint": "d7967790",
+    "boosts": [
+      {
+        "stat": "gunDamage",
+        "amount": "MaxStolenAttackDamage",
+        "when": "after shooting the enemy for 4 seconds",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      {
+        "stat": "gunDamage",
+        "amount": { "property": "MaxStolenAttackDamage", "times": -1 },
+        "to": "enemy",
+        "when": "after being shot for 4 seconds"
+      },
+      {
+        "stat": "spiritResist",
+        "amount": { "property": "MaxStolenSpiritResist", "times": -1 },
+        "to": "enemy",
+        "when": "after being shot for 4 seconds"
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "MaxStolenSpiritResist",
+        "when": "after shooting the enemy for 4 seconds",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "ability_necro_gravestone": {
+    "fingerprint": "6fd4b649",
+    "hits": [
+      { "label": "Ghoul explosion", "type": "spirit", "flat": "Damage", "counter": "ghouls" },
+      {
+        "label": "Ghoul explosion, health part",
+        "type": "spirit",
+        "healthShare": { "percent": "CurrentHealthDamagePercentage", "of": "current" },
+        "counter": "ghouls",
+        "fromTier": 3
+      },
+      {
+        "label": "Ghoul melee hit",
+        "type": "melee",
+        "flat": "SummonMeleeDamage",
+        "when": "a ghoul strikes before exploding",
+        "isOnByDefault": false
+      }
+    ],
+    "counters": [{ "id": "ghouls", "label": "Ghouls that explode on the enemy", "max": null, "start": 2 }],
+    "isUnsure": true,
+    "note": "Two ghouls rise on cast, more over time; how many connect is a guess. Undocumented stacking resist loss left out."
+  },
+  "ability_charged_shot": { "fingerprint": "78b437cf", "hits": [{ "label": "Charged shot", "type": "spirit", "flat": "Damage" }] },
+  "ability_power_jump": {
+    "fingerprint": "d0a2e545",
+    "boosts": [{ "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "while airborne" }]
+  },
+  "ability_immobilize_trap": {
+    "fingerprint": "b3c71b73",
+    "hits": [{ "label": "Snare", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "when": "after the snare triggers",
+        "fromTier": 2
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "when": "after the snare triggers",
+        "fromTier": 2
+      }
+    ]
+  },
+  "ability_guided_arrow": {
+    "fingerprint": "92eeaa8d",
+    "hits": [{ "label": "Owl explosion", "type": "spirit", "flat": "Damage" }],
+    "counters": [
+      {
+        "id": "owlKills",
+        "label": "Guided Owl kills",
+        "max": null,
+        "gives": { "stat": "spirit", "amount": "BonusTechPowerPerKill" }
+      }
+    ]
+  },
+  "ability_sleep_dagger": {
+    "fingerprint": "c1e5cc2d",
+    "hits": [{ "label": "Dagger", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "when": "after the enemy wakes up",
+        "fromTier": 1
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "when": "after the enemy wakes up",
+        "fromTier": 1
+      }
+    ]
+  },
+  "ability_smoke_bomb": { "fingerprint": "b80e5d3d" },
+  "ability_stacking_damage": {
+    "fingerprint": "5b2c577b",
+    "hits": [
+      {
+        "label": "Fixation burst",
+        "type": "spirit",
+        "flat": "ProcDamage",
+        "factor": { "kind": "times", "amount": 0.05 },
+        "when": "every 20 stacks",
+        "counter": "fixation",
+        "fromTier": 1
+      }
+    ],
+    "counters": [
+      {
+        "id": "fixation",
+        "label": "Fixation stacks on the enemy",
+        "max": "MaxStacks",
+        "gives": { "stat": "gunDamagePerBullet", "amount": "DamageBonusFixedPerStack" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Unclear if bursts continue at max stacks. Headshots give 3 stacks. Upgrade 3 scales with weapon damage, not spirit."
+  },
+  "ability_bullet_flurry": {
+    "fingerprint": "fe51a40f",
+    "boosts": [
+      { "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "during Bullet Dance" },
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "during Bullet Dance" }
+    ],
+    "isUnsure": true,
+    "note": "Her gun fires for the whole time, one bullet per shot at each enemy. Whether these can hit the head is unconfirmed."
+  },
+  "ability_explosive_barrel": {
+    "fingerprint": "d6ca98a1",
+    "hits": [
+      { "label": "Explosion", "type": "spirit", "flat": "ImpactDamage" },
+      {
+        "label": "Burn",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "BurnDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ]
+  },
+  "ability_bounce_pad": { "fingerprint": "65a4ffe6", "hits": [{ "label": "Landing stomp", "type": "spirit", "flat": "StompDamage" }] },
+  "ability_crackshot": {
+    "fingerprint": "c5e39310",
+    "hits": [{ "label": "Crackshot", "type": "gun", "flat": "Damage", "when": "headshot", "cooldown": "AbilityCooldown" }],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after Crackshot hits", "fromTier": 2 },
+      { "stat": "meleeResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after Crackshot hits", "fromTier": 2 }
+    ]
+  },
+  "ability_gravity_lasso": { "fingerprint": "08ffaa0d", "hits": [{ "label": "Lasso", "type": "spirit", "flat": "Damage" }] },
+  "ability_incendiary_projectile": {
+    "fingerprint": "959148dc",
+    "hits": [{ "label": "Napalm", "type": "spirit", "flat": "Damage" }],
+    "boosts": [{ "stat": "damageTaken", "amount": "IncomingDamagePercentFromCaster", "to": "enemy", "when": "coated in napalm" }]
+  },
+  "ability_flame_dash": {
+    "fingerprint": "e31e7016",
+    "hits": [
+      {
+        "label": "Standing in the trail",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "GroundFlameDuration", "every": "TickRate", "isPerSecond": true }
+      },
+      {
+        "label": "Burn after leaving the trail",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AuraLingerDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "enemy leaves the trail",
+        "isOnByDefault": false
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes the enemy stands in the trail until it ends. Most enemies walk out early."
+  },
+  "ability_afterburn": {
+    "fingerprint": "458a0ac6",
+    "hits": [
+      {
+        "label": "Burn",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "BurnDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "after enough bullet hits to ignite"
+      }
+    ],
+    "boosts": [{ "stat": "spiritDamage", "amount": "OutgoingTechDamagePercent", "to": "enemy", "when": "while burning", "fromTier": 2 }],
+    "isUnsure": true,
+    "note": "One full burn, which does not stack. More bullets keep it going, so steady fire burns for longer."
+  },
+  "ability_fire_bomb": { "fingerprint": "590bcd5d", "hits": [{ "label": "Explosion", "type": "spirit", "flat": "Damage" }] },
+  "citadel_ability_tengu_urn": {
+    "fingerprint": "9d4be0f0",
+    "hits": [
+      {
+        "label": "Thorns",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes the enemy stays inside for the full time. Unclear if two patches stack."
+  },
+  "citadel_ability_tangotether": { "fingerprint": "bfe6203b", "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "when": "connected to an ally" }] },
+  "citadel_ability_tengu_stone_form": { "fingerprint": "3de0ed7d", "hits": [{ "label": "Slam", "type": "spirit", "flat": "Damage" }] },
+  "citadel_ability_tengu_airlift": {
+    "fingerprint": "d32e823e",
+    "hits": [{ "label": "Drop explosion", "type": "spirit", "flat": "ExplodeDamage" }],
+    "boosts": [
+      { "stat": "allDamage", "amount": "AirDropOutgoingDamagePercent", "when": "after the flight ends" },
+      { "stat": "shield", "amount": "AirDropBulletShield", "when": "after the flight ends", "fromTier": 2 }
+    ]
+  },
+  "ability_ice_grenade": { "fingerprint": "14724648", "hits": [{ "label": "Grenade", "type": "spirit", "flat": "Damage" }] },
+  "ability_icepath": {
+    "fingerprint": "343f2e4b",
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResist", "when": "on Ice Path", "fromTier": 1 },
+      { "stat": "spiritPercent", "amount": "BonusSpiritPct", "when": "on Ice Path", "fromTier": 3 },
+      { "stat": "spirit", "amount": "BonusSpirit", "when": "on Ice Path", "fromTier": 3 }
+    ]
+  },
+  "ability_icebeam": {
+    "fingerprint": "74d6f9d5",
+    "hits": [
+      {
+        "label": "Beam",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": {
+          "seconds": "AbilityDuration",
+          "every": "TickRate",
+          "isPerSecond": true,
+          "ramp": { "seconds": "MaxSlowTime", "fromPercent": "MinEffectivenessPercent", "toPercent": 100 }
+        }
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "MaxFireRateSlowPercent", "times": -1 },
+        "to": "enemy",
+        "when": "after 2.5s of beam"
+      }
+    ],
+    "isUnsure": true,
+    "note": "The damage is taken to grow evenly until the slow is full. Extra beams are assumed not to hit the same enemy."
+  },
+  "ability_ice_dome": {
+    "fingerprint": "d907888c",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "inside the dome",
+        "fromTier": 2
+      }
+    ]
+  },
+  "ability_blood_bomb": {
+    "fingerprint": "c168f298",
+    "hits": [
+      { "label": "Bomb", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Toxic pool",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "BloodSpillDPSPercent" },
+        "overTime": { "seconds": "BloodSpillDuration", "every": 1, "isPerSecond": true },
+        "when": "enemy stays in the pool",
+        "fromTier": 3
+      }
+    ],
+    "isUnsure": true,
+    "note": "The enemy is taken to stay in the pool the whole time."
+  },
+  "ability_life_drain": {
+    "fingerprint": "4eddcfab",
+    "hits": [
+      {
+        "label": "Drain",
+        "type": "spirit",
+        "flat": "LifeDrainPerSecond",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ]
+  },
+  "ability_blood_shards": {
+    "fingerprint": "fd9c312d",
+    "hits": [{ "label": "Blood shard", "type": "spirit", "flat": "HealthToDamage" }],
+    "counters": [
+      {
+        "id": "malice",
+        "label": "Malice stacks on the enemy",
+        "max": "MaxStacks",
+        "gives": { "stat": "damageTaken", "amount": "VulnerabilityPerStack", "to": "enemy" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Could not confirm if several shards of one cast hit the same enemy. Only raises damage from Geist."
+  },
+  "ability_health_swap": {
+    "fingerprint": "16b24e32",
+    "boosts": [
+      { "stat": "spirit", "amount": "BonusSpirit", "when": "after Soul Exchange", "fromTier": 3 },
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "after Soul Exchange", "fromTier": 3 },
+      { "stat": "spiritResist", "amount": "TechResist", "when": "after Soul Exchange", "fromTier": 3 }
+    ],
+    "isUnsure": true,
+    "note": "It swaps how full your health bars are, and never leaves the enemy below a set share. The swap itself is not counted here."
+  },
+  "citadel_ability_lash_down_strike": {
+    "fingerprint": "15a494f0",
+    "hits": [
+      { "label": "Stomp", "type": "spirit", "flat": "StompDamage" },
+      {
+        "label": "Fall bonus",
+        "type": "spirit",
+        "flat": "StompDamagePerMeterPrimary",
+        "when": "used in the air",
+        "counter": "fall"
+      },
+      {
+        "label": "Fall bonus past 25 m",
+        "type": "spirit",
+        "flat": "StompDamagePerMeterSecondary",
+        "when": "falling more than 25 m",
+        "counter": "fallFar"
+      }
+    ],
+    "counters": [
+      { "id": "fall", "label": "Meters fallen, up to 25", "max": "StompDamagePrimaryRange", "start": 10 },
+      { "id": "fallFar", "label": "Meters fallen past 25", "max": null }
+    ],
+    "isUnsure": true,
+    "note": "Starting fall of 10 m is a guess at a normal stomp. All parts land as one hit."
+  },
+  "citadel_ability_lash": {
+    "fingerprint": "a8257c8f",
+    "boosts": [{ "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "after Grapple", "fromTier": 2 }]
+  },
+  "ability_lash_flog": {
+    "fingerprint": "8eb7c4e0",
+    "hits": [{ "label": "Whip", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after Flog hits",
+        "fromTier": 2
+      }
+    ]
+  },
+  "citadel_ability_lash_ultimate": {
+    "fingerprint": "0c3abd9d",
+    "hits": [{ "label": "Slam", "type": "spirit", "flat": "ImpactDamage" }],
+    "isUnsure": true,
+    "note": "Counts one slam. Unclear if other victims landing nearby hit the same enemy again."
+  },
+  "citadel_ability_shieldedsentry": {
+    "fingerprint": "95bd7dca",
+    "hits": [
+      {
+        "label": "Turret fire",
+        "type": "spirit",
+        "flat": "TurretDPS",
+        "factor": { "kind": "percent", "amount": "AttackSpeedMult" },
+        "overTime": { "seconds": "TurretLifetime", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "One turret, for as long as it stands. Its damage may be lower beyond 20 metres."
+  },
+  "citadel_ability_mobile_resupply": {
+    "fingerprint": "8dd94a28",
+    "boosts": [{ "stat": "spiritResist", "amount": "SpiritResist", "when": "near the specter", "fromTier": 3 }]
+  },
+  "citadel_ability_fissure_wall": {
+    "fingerprint": "a69c7a75",
+    "hits": [{ "label": "Wall eruption", "type": "spirit", "flat": "Damage" }],
+    "boosts": [{ "stat": "damageTaken", "amount": "BonusDamagePercent", "to": "enemy", "when": "after the wall hits", "fromTier": 1 }],
+    "isUnsure": true,
+    "note": "It raises McGinnis's own damage; whether it raises her turrets' is unconfirmed. The two turrets from upgrade 3 are not counted here."
+  },
+  "citadel_ability_rocket_barrage": {
+    "fingerprint": "60fbf6bb",
+    "hits": [
+      {
+        "label": "Rockets",
+        "type": "spirit",
+        "flat": "DamagePerRocket",
+        "factor": { "kind": "times", "amount": "GrenadesPerSecond" },
+        "overTime": { "seconds": "AbilityDuration", "every": 0.1667, "isPerSecond": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes every rocket hits. Moving enemies take less. A short ramp up at the start is ignored."
+  },
+  "ability_vampirebat_steallife": {
+    "fingerprint": "a702636a",
+    "hits": [
+      { "label": "Rake", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Missing health bonus",
+        "type": "spirit",
+        "healthShare": { "percent": "MissingHealthDamagePercentage", "of": "missing" }
+      }
+    ]
+  },
+  "ability_vampirebat_batblink": {
+    "fingerprint": "c8cd29be",
+    "boosts": [
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "after Sanguine Retreat", "fromTier": 1 },
+      { "stat": "ammoFlat", "amount": "BonusBullets", "when": "after Sanguine Retreat", "fromTier": 1 }
+    ]
+  },
+  "ability_vampirebat_lovebites": {
+    "fingerprint": "5c6b654e",
+    "hits": [
+      {
+        "label": "Bite",
+        "type": "spirit",
+        "flat": "BonusDamage",
+        "when": "about 6 body shots, or 4 headshots",
+        "cooldown": "PerTargetCooldown"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritDamagePerBullet",
+        "amount": "MagicDamagePerBullet",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "after a bite",
+        "isOnByDefault": { "attacking": true, "defending": true },
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_vampirebat_batswarm": {
+    "fingerprint": "46b6d093",
+    "hits": [
+      { "label": "Bats", "type": "spirit", "flat": "Damage", "times": "BatCount" },
+      { "label": "Extra bats", "type": "spirit", "flat": "Damage", "counter": "bats" },
+      {
+        "label": "Bat health damage",
+        "type": "spirit",
+        "healthShare": { "percent": "CurrentHealthPercent", "of": "current" },
+        "times": "BatCount",
+        "fromTier": 3
+      },
+      {
+        "label": "Extra bat health damage",
+        "type": "spirit",
+        "healthShare": { "percent": "CurrentHealthPercent", "of": "current" },
+        "counter": "bats",
+        "fromTier": 3
+      }
+    ],
+    "counters": [{ "id": "bats", "label": "Extra bats from Love Bites", "max": "BonusBatsMax" }],
+    "isUnsure": true,
+    "note": "Every bat is taken to hit the same enemy. Each Love Bites hit on a hero adds 2 more bats."
+  },
+  "mirage_fire_beetles": {
+    "fingerprint": "f327bdf1",
+    "hits": [
+      {
+        "label": "Health steal",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "StealDuration", "every": 1, "isPerSecond": true }
+      }
+    ],
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePenaltyPercent", "to": "enemy", "when": "while infested" }],
+    "isUnsure": true,
+    "note": "Damage type is not stated; spirit is a guess. A second cast refreshes and does not stack."
+  },
+  "mirage_tornado": {
+    "fingerprint": "ee4a0d61",
+    "hits": [
+      { "label": "Tornado", "type": "spirit", "flat": "Damage" },
+      { "label": "Second tornado", "type": "spirit", "flat": "Damage", "when": "recast within 6s", "fromTier": 3 }
+    ],
+    "isUnsure": true,
+    "note": "Each tornado is taken to hit once."
+  },
+  "mirage_sand_phantom": {
+    "fingerprint": "6f518eba",
+    "hits": [
+      {
+        "label": "Four marks",
+        "type": "spirit",
+        "flat": "ProcDamageBase",
+        "factor": { "kind": "times", "amount": 8 },
+        "when": "4 marks on the enemy"
+      },
+      {
+        "label": "Fifth mark",
+        "type": "spirit",
+        "flat": "ProcDamageBase",
+        "factor": { "kind": "times", "amount": 8 },
+        "when": "5 marks on the enemy",
+        "fromTier": 3
+      }
+    ],
+    "isUnsure": true,
+    "note": "Damage doubles with each mark, and only a full set of marks is counted here. The wiki reports a bug with the fifth mark."
+  },
+  "mirage_teleport": {
+    "fingerprint": "d324be7f",
+    "boosts": [
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "after teleporting", "fromTier": 1 },
+      { "stat": "shield", "amount": "CombatBarrier", "when": "after teleporting" }
+    ]
+  },
+  "ability_intimidate": {
+    "fingerprint": "d75d18da",
+    "hits": [{ "label": "Scorn", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "damageTaken",
+        "amount": "DamageBonus",
+        "to": "enemy",
+        "when": "after Scorn hits, per stack",
+        "counter": "scorn",
+        "fromTier": 3
+      }
+    ],
+    "counters": [{ "id": "scorn", "label": "Scorn hits on the enemy", "max": null }]
+  },
+  "ability_burrow": {
+    "fingerprint": "a0e2c1ea",
+    "hits": [
+      {
+        "label": "Spin",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "SpinDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResist",
+        "when": "while underground",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "while underground",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "ability_throw_sand": { "fingerprint": "ff06791b", "hits": [{ "label": "Sand Blast", "type": "spirit", "flat": "Damage" }] },
+  "ability_ult_combo": {
+    "fingerprint": "4e002048",
+    "hits": [
+      {
+        "label": "Combo",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": 0.5, "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResist",
+        "when": "during Combo",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 2
+      }
+    ],
+    "counters": [{ "id": "comboKills", "label": "Combo kills", "max": null, "gives": { "stat": "health", "amount": "BonusHealthOnKill" } }]
+  },
+  "ability_nurse_leech_therapy": {
+    "fingerprint": "49a47dd8",
+    "hits": [
+      {
+        "label": "Leeches",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      { "stat": "fireRate", "amount": "FireRatePerLeechPickup", "when": "per collected leech", "counter": "leeches" },
+      {
+        "stat": "spirit",
+        "amount": "SpiritPowerPerLeechStack",
+        "when": "per collected leech",
+        "counter": "leeches",
+        "fromTier": 2
+      }
+    ],
+    "counters": [{ "id": "leeches", "label": "Leeches collected", "max": "MaxLeechBonusStacks" }],
+    "isUnsure": true,
+    "note": "Damage counted once per enemy. Data does not say if several leeches on one enemy add up."
+  },
+  "ability_nurse_adrenaline_rush": {
+    "fingerprint": "254872ca",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": "RushTimeScaleBonusPercent",
+        "when": "during the rush",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "fireRate",
+        "amount": { "property": "CrashTimeScalePenaltyPercent", "times": -1 },
+        "when": "during the crash",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Rush delays all damage taken, then deals it plus the extra percent. Healing during the rush cancels it."
+  },
+  "ability_nurse_healing_needles": { "fingerprint": "0b225827" },
+  "ability_nurse_fear": {
+    "fingerprint": "ce9376c2",
+    "hits": [
+      {
+        "label": "Terror",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      { "stat": "fireRate", "amount": { "property": "FireRateSlow", "times": -1 }, "to": "enemy", "when": "while in the terror" },
+      {
+        "stat": "damageTaken",
+        "amount": { "property": "DamageResistPctWhileChanneling", "times": -1 },
+        "when": "while channeling",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 3
+      }
+    ],
+    "isUnsure": true,
+    "note": "Full channel. Enemies facing away and not feared take half damage."
+  },
+  "ability_bookworm_dragonfire": {
+    "fingerprint": "c45c6eeb",
+    "hits": [
+      { "label": "Dragon", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Burning trail",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "GroundFlameDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "enemy stays in the fire"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Full burn assumes the enemy stays on the trail."
+  },
+  "ability_bookworm_knightbarrier": {
+    "fingerprint": "d00f9e79",
+    "boosts": [
+      { "stat": "shield", "amount": "CombatBarrier", "when": "after casting on yourself" },
+      { "stat": "gunDamage", "amount": "BaseAttackDamagePercent", "when": "while the barrier holds" },
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "while the barrier holds", "fromTier": 1 }
+    ]
+  },
+  "ability_bookworm_aoemagic": {
+    "fingerprint": "dc51c424",
+    "hits": [{ "label": "Detonation", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "when": "after the detonation hits",
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_bookworm_knightcharge": {
+    "fingerprint": "522b6bd8",
+    "hits": [
+      { "label": "Knights", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Extra at full distance",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "MaxAmp" },
+        "when": "knights traveled the full distance (MaxAmpDistance)",
+        "isOnByDefault": false
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes one knight hit per enemy. Extra damage grows with distance traveled; shown at its maximum."
+  },
+  "citadel_ability_chrono_pulse_grenade": {
+    "fingerprint": "f854dc37",
+    "hits": [
+      {
+        "label": "Pulses",
+        "type": "spirit",
+        "flat": "PulseDamage",
+        "overTime": { "seconds": "AbilityDuration", "every": "PulseInterval", "isPerSecond": false }
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "damageTaken",
+        "amount": "DamageAmplificationPerStack",
+        "to": "enemy",
+        "when": "per pulse that hit",
+        "counter": "pulses"
+      }
+    ],
+    "counters": [{ "id": "pulses", "label": "Pulse hits on the enemy", "max": null }]
+  },
+  "citadel_ability_chrono_time_wall": {
+    "fingerprint": "5f2590b0",
+    "boosts": [{ "stat": "gunDamage", "amount": "FriendlyBulletDamageBonus", "when": "shooting through the wall" }]
+  },
+  "citadel_ability_chrono_kinetic_carbine": {
+    "fingerprint": "f9216370",
+    "writtenFor": { "MaxBonusBulletDamage": [5, 110, 40] },
+    "hits": [
+      {
+        "label": "Fully charged shot",
+        "type": "spirit",
+        "factor": { "kind": "percentOfBullet", "amount": 1050 },
+        "when": "fully charged"
+      },
+      {
+        "label": "Upgrade 3 extra damage",
+        "type": "spirit",
+        "factor": { "kind": "percentOfBullet", "amount": 200 },
+        "when": "fully charged",
+        "fromTier": 3
+      }
+    ],
+    "isUnsure": true,
+    "note": "Spirit damage that grows with gun damage. We worked out how much from the game data and the wiki's totals."
+  },
+  "citadel_ability_chrono_swap": {
+    "fingerprint": "e0327432",
+    "hits": [
+      { "label": "Swap", "type": "spirit", "flat": "SwapDamage" },
+      { "label": "Max health damage", "type": "spirit", "healthShare": { "percent": "MaxHealthDamage", "of": "max" }, "fromTier": 3 }
+    ],
+    "boosts": [{ "stat": "shield", "amount": "CombatBarrier", "when": "after swapping", "fromTier": 1 }]
+  },
+  "synth_barrage": {
+    "fingerprint": "deca0ba2",
+    "hits": [{ "label": "Projectiles", "type": "spirit", "flat": "DamagePerProjectile", "times": "ProjectileAmount" }],
+    "boosts": [{ "stat": "allDamage", "amount": "AmpPercentPerStack", "when": "per projectile that hit a hero", "counter": "barrage" }],
+    "counters": [{ "id": "barrage", "label": "Barrage hits", "max": "ProjectileAmount" }],
+    "isUnsure": true,
+    "note": "Wiki: casting again removes old stacks, so one cast is the limit. Hitting several heroes may give more."
+  },
+  "synth_plasma_flux": {
+    "fingerprint": "33c8ec3c",
+    "hits": [{ "label": "Cloak", "type": "spirit", "flat": "Damage" }],
+    "boosts": [{ "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "for 6s after casting", "fromTier": 2 }]
+  },
+  "synth_pulse": {
+    "fingerprint": "7c6968d6",
+    "hits": [{ "label": "Satchel blast", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after the blast hits",
+        "fromTier": 3
+      }
+    ]
+  },
+  "synth_affliction": {
+    "fingerprint": "24add978",
+    "hits": [
+      {
+        "label": "Affliction",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "DebuffDuration", "every": "DamageInterval", "isPerSecond": true },
+        "cannotKill": true
+      }
+    ]
+  },
+  "ability_ratking_scrap_grenade": {
+    "fingerprint": "78cb00d7",
+    "hits": [
+      { "label": "Detonations", "type": "gun", "flat": "DamagePerShrapnel", "times": 3 },
+      { "label": "Final big detonation", "type": "gun", "flat": "BigExplosionDamage", "fromTier": 3 }
+    ]
+  },
+  "ability_ratking_ratnibble": {
+    "fingerprint": "4a0bcfc2",
+    "hits": [
+      {
+        "label": "Rat bites",
+        "type": "spirit",
+        "flat": "DamagePerBite",
+        "times": "MaxRats",
+        "overTime": { "seconds": "AbilityDuration", "every": "BiteInterval", "isPerSecond": false }
+      }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "ArmorReductionPerBite", "to": "enemy", "when": "per recent bite", "counter": "bites" },
+      { "stat": "meleeResist", "amount": "ArmorReductionPerBite", "to": "enemy", "when": "per recent bite", "counter": "bites" }
+    ],
+    "counters": [{ "id": "bites", "label": "Bites on the enemy", "max": null }],
+    "isUnsure": true,
+    "note": "Usually fewer rats attach, and a dash shakes them off. No bite limit found."
+  },
+  "ability_ratking_ratarmor": {
+    "fingerprint": "15c618a2",
+    "boosts": [{ "stat": "shieldOfMaxHealth", "amount": "MaxHealthPct", "when": "while active" }],
+    "isUnsure": true,
+    "note": "The shield is a share of full health. The bullets it sends back are not counted here."
+  },
+  "ability_ratking_standard_bearer": {
+    "fingerprint": "c2e87684",
+    "hits": [{ "label": "Banner slam", "type": "gun", "flat": "Damage" }],
+    "boosts": [{ "stat": "damageTaken", "amount": { "property": "AllyDamageReduction", "times": -1 }, "when": "near the banner" }],
+    "isUnsure": true,
+    "note": "The slam also sends out rats. The game data does not say how many, so they are not counted."
+  },
+  "ability_familiar_ability02": {
+    "fingerprint": "47bf1232",
+    "hits": [{ "label": "Pillow", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after the pillow hits",
+        "fromTier": 2
+      }
+    ]
+  },
+  "ability_familiar_attach": {
+    "fingerprint": "67517419",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "BonusSpiritPower",
+        "when": "on an ally and for 10s after",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 3
+      },
+      {
+        "stat": "spiritPercent",
+        "amount": "TechPowerPercent",
+        "when": "on an ally and for 10s after",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_familiar_helpinghands": {
+    "fingerprint": "713f11e4",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorGain",
+        "when": "while a helper follows the hero",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Helpers follow allies, so this is a team buff. Helper damage is for troopers."
+  },
+  "ability_familiar_ability01": {
+    "fingerprint": "94c847b7",
+    "hits": [{ "label": "Wake damage", "type": "spirit", "flat": "AwakeDamage" }],
+    "boosts": [
+      {
+        "stat": "damageTaken",
+        "amount": { "property": "DamageResistPctWhileChanneling", "times": -1 },
+        "when": "while channeling",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "citadel_ability_lightning_ball": {
+    "fingerprint": "6543535f",
+    "hits": [
+      {
+        "label": "Lightning ball",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "MaxLifetime", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "The ball slows on enemies but keeps moving, so real hits are often shorter."
+  },
+  "citadel_ability_static_charge": { "fingerprint": "ec5653ad", "hits": [{ "label": "Static Charge", "type": "spirit", "flat": "Damage" }] },
+  "ability_power_surge": {
+    "fingerprint": "0878a3ce",
+    "boosts": [
+      {
+        "stat": "spiritDamagePerBullet",
+        "amount": { "property": "DamagePerChain", "times": 0.3333333333333333 },
+        "when": "once per three-bullet burst"
+      },
+      { "stat": "spiritResist", "amount": "TechResistDebuff", "to": "enemy", "when": "after a shock hits", "fromTier": 3 }
+    ],
+    "isUnsure": true,
+    "note": "It happens once per burst of three bullets, so each bullet gets a third. Jumps are taken to hit other enemies only."
+  },
+  "citadel_ability_storm_cloud": {
+    "fingerprint": "05693f7a",
+    "hits": [
+      {
+        "label": "Storm",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": "DamageInterval", "isPerSecond": true }
+      },
+      { "label": "Lightning strike", "type": "spirit", "flat": "LightningStrikeDamage" }
+    ],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistOnActive",
+        "when": "while channeling",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      }
+    ]
+  },
+  "citadel_ability_shiv_dagger": {
+    "fingerprint": "5c5ccbad",
+    "hits": [
+      {
+        "label": "Bleed",
+        "type": "spirit",
+        "flat": "BleedDPSPerStack",
+        "overTime": { "seconds": "BleedDuration", "every": "BleedTickRate", "isPerSecond": true },
+        "counter": "knives"
+      },
+      {
+        "label": "Full rage impact",
+        "type": "spirit",
+        "healthShare": { "percent": "FullRageCurrentHealthDamagePct", "of": "current" },
+        "when": "at full rage (needs Killing Blow)",
+        "isOnByDefault": false,
+        "counter": "knives"
+      }
+    ],
+    "counters": [{ "id": "knives", "label": "Knives in the enemy", "max": "AbilityCharges", "start": 2 }]
+  },
+  "citadel_ability_shiv_dash": {
+    "fingerprint": "7c495be1",
+    "hits": [
+      { "label": "Dash", "type": "spirit", "flat": "ImpactDamage" },
+      {
+        "label": "Echo",
+        "type": "spirit",
+        "flat": "ImpactDamage",
+        "when": "at full rage (needs Killing Blow)",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "when": "per recent dash hit",
+        "counter": "slice"
+      }
+    ],
+    "counters": [{ "id": "slice", "label": "Dash hits on the enemy", "max": null }],
+    "isUnsure": true,
+    "note": "No stack limit found; each stack runs out by itself. Assumed the echo adds a stack too."
+  },
+  "citadel_ability_shiv_defer_damage": {
+    "fingerprint": "c411fbef",
+    "isUnsure": true,
+    "note": "Delays part of damage taken over 6s; activating removes part of what is waiting."
+  },
+  "citadel_ability_shiv_killing_blow": {
+    "fingerprint": "d97d1229",
+    "hits": [{ "label": "Killing Blow", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "allDamage",
+        "amount": "BuffDamage",
+        "when": "at full rage (needs Killing Blow)",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "ability_werewolf_unloadgun": {
+    "fingerprint": "5cf20768",
+    "hits": [
+      {
+        "label": "Current health damage",
+        "type": "gun",
+        "healthShare": { "percent": "CurrentHealthDamagePercentage", "of": "current" },
+        "times": "MaxShots"
+      },
+      {
+        "label": "Bonus for hitting all shots",
+        "type": "gun",
+        "healthShare": { "percent": "BonusCurrentHealthDamagePercentage", "of": "current" },
+        "when": "every shot hits the same enemy",
+        "fromTier": 3
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "for the next 3 shots only",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "gunDamage",
+        "amount": "BaseAttackDamagePercent",
+        "when": "for the next 3 shots only",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      }
+    ],
+    "isUnsure": true,
+    "note": "Extra damage only; the shots themselves count as gun damage. Assumed per shot, not per pellet."
+  },
+  "ability_werewolf_kickflip": {
+    "fingerprint": "f1b8c008",
+    "hits": [
+      { "label": "Kick", "type": "melee", "flat": "Damage" },
+      { "label": "Mark bonus", "type": "spirit", "flat": "BonusDamage", "when": "shooting the kicked enemy" }
+    ],
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePercent", "to": "enemy", "when": "after being kicked", "fromTier": 3 }]
+  },
+  "ability_werewolf_netshot": { "fingerprint": "249f77c0", "hits": [{ "label": "Bola", "type": "spirit", "flat": "Damage" }] },
+  "ability_werewolf_transformation": {
+    "fingerprint": "c4c6bfab",
+    "boosts": [
+      {
+        "stat": "health",
+        "amount": "BonusHealth",
+        "when": "while transformed",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "while transformed, at full hit stacks",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResist",
+        "when": "while transformed",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "while transformed",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      }
+    ],
+    "isUnsure": true,
+    "note": "The fire rate is for 15 claw hits. His gun changes to claws, which you can add to the attack on their own."
+  },
+  "ability_magician_magicbolt": {
+    "fingerprint": "d28ca721",
+    "hits": [
+      { "label": "Bolt at full travel", "type": "spirit", "flat": "MaxDamage", "when": "after 2s of travel" },
+      {
+        "label": "Assistant bolt",
+        "type": "spirit",
+        "flat": "MaxDamage",
+        "factor": { "kind": "percent", "amount": "CloneDamagePercentage" },
+        "when": "Spectral Assistant is out"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after a bolt hits",
+        "fromTier": 1
+      }
+    ]
+  },
+  "ability_magician_cloneturret": {
+    "fingerprint": "c3258be6",
+    "boosts": [
+      { "stat": "spiritDamagePerBullet", "amount": "Damage", "when": "while the Assistant is out" },
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "while the Assistant is out", "fromTier": 3 }
+    ],
+    "isUnsure": true,
+    "note": "Assistant copies the two-bullet burst, so damage counted once per bullet. Its shots are separate from yours."
+  },
+  "ability_magician_animalhexarea": {
+    "fingerprint": "f2a86844",
+    "boosts": [{ "stat": "damageTaken", "amount": "DamageAmpPercentage", "to": "enemy", "when": "while turned into a rabbit" }]
+  },
+  "ability_magician_copyult": { "fingerprint": "77e04f56" },
+  "ability_chessmaster_throwbishop": {
+    "fingerprint": "fd1c2784",
+    "hits": [
+      { "label": "Bishop hit", "type": "spirit", "flat": "ImpactDamage" },
+      { "label": "Square", "type": "spirit", "flat": "Damage", "when": "enemy stands on an active square" },
+      {
+        "label": "Second bishop hit",
+        "type": "spirit",
+        "flat": "ImpactDamage",
+        "when": "both bishops hit the same enemy",
+        "isOnByDefault": false,
+        "fromTier": 2
+      },
+      {
+        "label": "Second bishop square",
+        "type": "spirit",
+        "flat": "Damage",
+        "when": "both bishops hit the same enemy",
+        "isOnByDefault": false,
+        "fromTier": 2
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReductionPerStack",
+        "to": "enemy",
+        "when": "per recent bishop hit",
+        "counter": "bishop",
+        "fromTier": 3
+      }
+    ],
+    "counters": [{ "id": "bishop", "label": "Bishop hits on the enemy", "max": "MaxStacks" }],
+    "isUnsure": true,
+    "note": "One move, taken to hit once. Whether it can hit the same enemy again is unconfirmed."
+  },
+  "ability_chessmaster_knightbuff": {
+    "fingerprint": "d67a23ba",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "after casting on yourself",
+        "factor": { "kind": "times", "amount": 2 }
+      }
+    ]
+  },
+  "ability_chessmaster_forkpiece": {
+    "fingerprint": "0da22aef",
+    "hits": [
+      { "label": "Rook hit", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Current health damage",
+        "type": "spirit",
+        "healthShare": { "percent": "CurrentHealthPercent", "of": "current" },
+        "fromTier": 2
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after a rook hits",
+        "fromTier": 1
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes one hit per cast; a rook bouncing back may hit again."
+  },
+  "ability_chessmaster_queen": {
+    "fingerprint": "a7f94438",
+    "hits": [
+      { "label": "Queen landing", "type": "spirit", "flat": "Damage" },
+      { "label": "Queen squares", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Later moves",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "times", "amount": 2 },
+        "times": "QueenBonusMoves",
+        "when": "every extra move hits too",
+        "isOnByDefault": false
+      }
+    ],
+    "isUnsure": true,
+    "note": "It also kills enemies whose health is low enough, which is not counted here. Each move is taken to hit once."
+  },
+  "ability_doorman_bomb": {
+    "fingerprint": "5d08b843",
+    "hits": [
+      { "label": "Bell impact", "type": "spirit", "flat": "ImpactDamage" },
+      { "label": "Explosion", "type": "spirit", "flat": "ExplosionDamage" }
+    ]
+  },
+  "ability_doorman_doorway": {
+    "fingerprint": "8c556295",
+    "boosts": [{ "stat": "shield", "amount": "CombatBarrier", "when": "after going through a door", "fromTier": 2 }]
+  },
+  "ability_doorman_luggage_cart": {
+    "fingerprint": "acecd6c2",
+    "hits": [
+      { "label": "Cart", "type": "spirit", "flat": "CartDamage" },
+      {
+        "label": "Wall impact",
+        "type": "spirit",
+        "flat": "WallImpactDamage",
+        "when": "the cart pushes the enemy into a wall",
+        "fromTier": 2
+      }
+    ]
+  },
+  "ability_doorman_hotel": {
+    "fingerprint": "155b0225",
+    "hits": [
+      { "label": "Cost of stay", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Late check-out",
+        "type": "spirit",
+        "flat": "LateCheckoutDamage",
+        "when": "the enemy misses the exit in time",
+        "isOnByDefault": false
+      }
+    ]
+  },
+  "ability_priest_flashbang": {
+    "fingerprint": "2a1b548e",
+    "hits": [
+      { "label": "Explosion", "type": "gun", "flat": "Damage" },
+      {
+        "label": "Burn",
+        "type": "pure",
+        "flat": "DPS",
+        "overTime": { "seconds": "BurnDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Assumes the burning enemy takes its own full burn. Whether two burns stack is unconfirmed."
+  },
+  "ability_priest_knockback": {
+    "fingerprint": "126be6f4",
+    "hits": [
+      { "label": "Shotgun blast", "type": "gun", "flat": "Damage" },
+      { "label": "Wall bonus", "type": "gun", "flat": "BonusDamage", "when": "enemy near a wall" }
+    ]
+  },
+  "ability_priest_beartrap": {
+    "fingerprint": "ff93675e",
+    "hits": [{ "label": "Trap", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      {
+        "stat": "damageTaken",
+        "amount": "IncomingDamagePercentFromCaster",
+        "to": "enemy",
+        "when": "while revealed by the trap",
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_priest_weaponswap": {
+    "fingerprint": "27a8dfd9",
+    "hits": [
+      { "label": "Stakes", "type": "gun", "flat": "Damage", "times": "StakeCount" },
+      { "label": "Blessed final stake", "type": "pure", "flat": "BonusDamage" },
+      { "label": "Other blessed stakes", "type": "pure", "flat": "BonusDamage", "times": 2, "fromTier": 3 },
+      {
+        "label": "Execute",
+        "type": "pure",
+        "healthShare": { "percent": "ExecuteThreshold", "of": "max" },
+        "when": "a blessed hit leaves the enemy under the execute threshold",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Blessed heavy melee",
+        "type": "pure",
+        "flat": "BonusDamage",
+        "when": "heavy melee after a Gutshot wall stun, needs Gutshot tier 3",
+        "isOnByDefault": false
+      }
+    ]
+  },
+  "ability_frank_shocktarget2": { "fingerprint": "85f1e53f", "hits": [{ "label": "Shock bolts", "type": "spirit", "flat": "Damage" }] },
+  "ability_frank_selfzap": { "fingerprint": "96dc291a" },
+  "ability_frank_painaura": {
+    "fingerprint": "c97ec99c",
+    "hits": [
+      {
+        "label": "Aura, minimum part",
+        "type": "spirit",
+        "flat": "MinDPS",
+        "overTime": {
+          "seconds": "AbilityDuration",
+          "every": "TickRate",
+          "isPerSecond": true,
+          "ramp": { "seconds": 6, "fromPercent": 100, "toPercent": 0 }
+        }
+      },
+      {
+        "label": "Aura, maximum part",
+        "type": "spirit",
+        "flat": "MaxDPS",
+        "overTime": {
+          "seconds": "AbilityDuration",
+          "every": "TickRate",
+          "isPerSecond": true,
+          "ramp": { "seconds": 6, "fromPercent": 0, "toPercent": 100 }
+        }
+      }
+    ],
+    "boosts": [{ "stat": "damageTaken", "amount": "IncomingDamagePercent", "to": "enemy", "when": "inside the aura", "fromTier": 3 }],
+    "isUnsure": true,
+    "note": "The damage is taken to grow evenly for 6 seconds. The 6 seconds come from patch notes; growing evenly is assumed."
+  },
+  "ability_frank_revive": {
+    "fingerprint": "29681d5c",
+    "hits": [{ "label": "Reanimation blast", "type": "spirit", "flat": "Damage", "when": "Victor dies and revives nearby" }],
+    "boosts": [
+      {
+        "stat": "spiritDamagePerBullet",
+        "amount": "BonusDamagePerBullet",
+        "when": "while this ability is on cooldown",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      },
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "while this ability is on cooldown",
+        "isOnByDefault": { "attacking": false, "defending": false },
+        "fromTier": 1
+      }
+    ]
+  },
+  "citadel_ability_hornet_chain": { "fingerprint": "60f8f8a7", "hits": [{ "label": "Stake", "type": "spirit", "flat": "Damage" }] },
+  "citadel_ability_hornet_leap": {
+    "fingerprint": "21a85cb1",
+    "boosts": [
+      { "stat": "spiritDamagePerBullet", "amount": "MagicDamagePerBullet", "when": "while flying" },
+      { "stat": "ammo", "amount": "BonusClipSizePercent", "when": "while flying", "fromTier": 1 }
+    ]
+  },
+  "citadel_ability_hornet_sting": {
+    "fingerprint": "2e5e4a86",
+    "hits": [
+      { "label": "Impact", "type": "spirit", "flat": "ImpactDamage" },
+      {
+        "label": "Bleed",
+        "type": "spirit",
+        "healthShare": { "percent": "DotHealthPercent", "of": "current" },
+        "overTime": { "seconds": "DebuffDuration", "every": "TickRate", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after the crow hits" },
+      { "stat": "meleeResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after the crow hits" },
+      { "stat": "spiritResist", "amount": "TechArmorDamageReduction", "to": "enemy", "when": "after the crow hits" }
+    ]
+  },
+  "citadel_ability_hornet_snipe": {
+    "fingerprint": "2c3f6c6e",
+    "hits": [
+      { "label": "Charged shot", "type": "spirit", "flat": "Damage", "when": "fully charged" },
+      {
+        "label": "Low health bonus",
+        "type": "spirit",
+        "flat": "LowHealthEnemyDamageBonus",
+        "when": "enemy under 50% health",
+        "isOnByDefault": false,
+        "needsEnemyUnderHalfHealth": true
+      },
+      {
+        "label": "Headshot bonus",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "HeadshotBonus" },
+        "when": "headshot",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Uncharged shot",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "MinChargeDamagePercent" },
+        "when": "fired without charging, instead of the charged shot",
+        "isOnByDefault": false
+      }
+    ],
+    "counters": [
+      {
+        "id": "kills",
+        "label": "Assassinate kills",
+        "max": null,
+        "gives": { "stat": "gunDamage", "amount": "WeaponDamageBonusPerKill" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Unconfirmed: low health bonus is full at once, and whether headshot or charge changes it."
+  },
+  "ability_artist_homingbrush": {
+    "fingerprint": "8a890381",
+    "hits": [
+      {
+        "label": "Empowered bullets",
+        "type": "gun",
+        "factor": { "kind": "percentOfBullet", "amount": "BulletDamageMultiplier" },
+        "times": "MaxShots"
+      },
+      { "label": "Ink splash", "type": "spirit", "flat": "Damage", "times": "MaxShots" }
+    ],
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "when": "while firing empowered shots",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ],
+    "counters": [
+      {
+        "id": "empower",
+        "label": "Empower casts in a row",
+        "max": "MaxStacks",
+        "gives": { "stat": "fireRate", "amount": "BonusFireRatePerStack" },
+        "fromTier": 2
+      }
+    ]
+  },
+  "ability_artist_rollingprojectile": {
+    "fingerprint": "844a38b8",
+    "hits": [
+      { "label": "Brush, full travel", "type": "spirit", "flat": "MaxDamage", "when": "brush has travelled 2 seconds or more" },
+      {
+        "label": "Brush, no travel",
+        "type": "spirit",
+        "flat": "MinDamage",
+        "when": "hit right away, instead of full travel",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePercent", "when": "after 4 seconds of sliding on the ink", "fromTier": 3 }],
+    "isUnsure": true,
+    "note": "Counted once; whether trail and flick can both hit the same enemy is unconfirmed."
+  },
+  "ability_artist_tether": {
+    "fingerprint": "97bb28b3",
+    "hits": [
+      {
+        "label": "Drawing",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityChannelTime", "every": "TickInterval", "isPerSecond": true }
+      },
+      { "label": "Finished sketch", "type": "spirit", "flat": "Damage", "when": "sketch completed" }
+    ],
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePercent", "to": "enemy", "when": "while being drawn", "fromTier": 2 }],
+    "isUnsure": true,
+    "note": "Sketch stacks are not counted. The wiki gives different stats for each drawn hero, and the game data does not have them."
+  },
+  "ability_artist_bamboogrove": {
+    "fingerprint": "075d92b7",
+    "hits": [{ "label": "Leaving the ink", "type": "spirit", "flat": "Damage", "when": "enemy touches the outer ink" }],
+    "boosts": [{ "stat": "spirit", "amount": "TechPower", "when": "inside the ink and shortly after" }]
+  },
+  "viscous_goo_grenade": {
+    "fingerprint": "5c0a30f0",
+    "hits": [
+      { "label": "First bounce", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Second bounce",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "times", "amount": "SecondHitDamagePercentage" },
+        "when": "hit by a second bounce"
+      },
+      {
+        "label": "Third bounce",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "times", "amount": "ThirdHitDamagePercentage" },
+        "when": "hit by a third bounce",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Fourth bounce",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "times", "amount": "FourthHitDamagePercentage" },
+        "when": "hit by a fourth bounce",
+        "isOnByDefault": false,
+        "fromTier": 3
+      }
+    ],
+    "isUnsure": true,
+    "note": "Damage steps are certain; how many bounces hit one enemy is our estimate."
+  },
+  "viscous_restorative_goo": { "fingerprint": "f23a5912" },
+  "viscous_telepunch": {
+    "fingerprint": "14cb492d",
+    "hits": [
+      { "label": "Punch", "type": "melee", "flat": "Damage" },
+      { "label": "Heavy punch", "type": "melee", "flat": "DamageHeavyMelee", "fromTier": 3 }
+    ]
+  },
+  "viscous_goo_bowling_ball": {
+    "fingerprint": "6607b741",
+    "hits": [{ "label": "Ball hit", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResist", "when": "while in the ball" },
+      { "stat": "spiritResist", "amount": "TechResist", "when": "while in the ball" }
+    ],
+    "isUnsure": true,
+    "note": "Repeat hits happen, but the time between hits on one enemy could not be confirmed."
+  },
+  "ability_viper_debuffdagger": {
+    "fingerprint": "aff27e99",
+    "hits": [
+      { "label": "Dagger", "type": "spirit", "flat": "Damage" },
+      { "label": "Bonus from earlier daggers", "type": "spirit", "flat": "DamagePerStack", "counter": "daggers" }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy", "when": "after a dagger hits", "fromTier": 2 },
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistReductionPerStack",
+        "to": "enemy",
+        "when": "for each dagger stack",
+        "counter": "daggers",
+        "fromTier": 2
+      }
+    ],
+    "counters": [{ "id": "daggers", "label": "Dagger stacks on the enemy", "max": "MaxStacks" }],
+    "isUnsure": true,
+    "note": "Assumes the first dagger lands with no stack bonus. Values are per dagger."
+  },
+  "ability_viper_venom": {
+    "fingerprint": "744648f3",
+    "hits": [
+      { "label": "Venom, healthy enemy", "type": "spirit", "flat": "VenomMinDamage", "when": "enemy at full health" },
+      {
+        "label": "Venom, low enemy",
+        "type": "spirit",
+        "flat": "VenomMaxDamage",
+        "when": "enemy at 30% health or less, instead of the healthy value",
+        "isOnByDefault": false
+      }
+    ],
+    "isUnsure": true,
+    "note": "The damage rises as health falls to 30%, but how fast is unconfirmed. With upgrade 3, bullets also add venom."
+  },
+  "ability_viper_snakedash": {
+    "fingerprint": "0cec8eaf",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "after sliding",
+        "isOnByDefault": { "attacking": true, "defending": true },
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_viper_petrifybola": {
+    "fingerprint": "7d5f5af2",
+    "hits": [
+      { "label": "Explosion", "type": "spirit", "flat": "Damage" },
+      { "label": "Direct hit", "type": "spirit", "flat": "PetrifyDamage", "when": "direct hit" }
+    ],
+    "isUnsure": true,
+    "note": "Text says \"additional\", so both are added; not confirmed. Petrified enemies block damage up to a limit."
+  },
+  "ability_warden_crowd_control": {
+    "fingerprint": "b9fed88d",
+    "hits": [{ "label": "Flask", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "gunDamage", "amount": "WeaponPowerDebuff", "to": "enemy", "when": "after the flask hits" },
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after the flask hits",
+        "fromTier": 3
+      }
+    ]
+  },
+  "ability_warden_high_alert": { "fingerprint": "be885ffd", "boosts": [{ "stat": "shield", "amount": "CombatBarrier", "when": "while Willpower is active" }] },
+  "ability_warden_lock_down": {
+    "fingerprint": "a7ee9938",
+    "hits": [{ "label": "Binding Word", "type": "spirit", "flat": "Damage", "when": "enemy does not escape in time" }],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": { "property": "BulletArmorReduction", "times": -1 },
+        "to": "enemy",
+        "when": "after the enemy is trapped",
+        "fromTier": 1
+      }
+    ],
+    "isUnsure": true,
+    "note": "The game text says the enemy takes more bullet damage from Warden only, but the data calls it lower bullet resist. The hit itself is certain."
+  },
+  "ability_warden_riot_protocol": {
+    "fingerprint": "f22cd606",
+    "hits": [
+      {
+        "label": "Pulses",
+        "type": "spirit",
+        "flat": "PulseDPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "PulseInterval", "isPerSecond": true }
+      }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletResist", "when": "while channeling" },
+      { "stat": "spiritResist", "amount": "TechResist", "when": "while channeling" }
+    ]
+  },
+  "citadel_ability_card_toss": {
+    "fingerprint": "36ad96c7",
+    "hits": [
+      { "label": "Card", "type": "spirit", "flat": "Damage" },
+      {
+        "label": "Spade bonus",
+        "type": "spirit",
+        "flat": "Damage",
+        "factor": { "kind": "percent", "amount": "SpadeDamageBonus" },
+        "when": "spade or joker card",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "DiamondResistShred",
+        "to": "enemy",
+        "when": "after a diamond or joker card",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "DiamondResistShred",
+        "to": "enemy",
+        "when": "after a diamond or joker card",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Values are per card. Suits are random; whether diamond shreds stack is unconfirmed."
+  },
+  "citadel_ability_projectmind": {
+    "fingerprint": "d0c49194",
+    "boosts": [{ "stat": "shield", "amount": "CombatBarrier", "when": "after teleporting", "fromTier": 2 }]
+  },
+  "citadel_ability_wraith_rapidfire": {
+    "fingerprint": "3e80e3c8",
+    "boosts": [
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "while Full Auto is active" },
+      { "stat": "spiritDamagePerBullet", "amount": "MagicDamagePerBullet", "when": "while Full Auto is active" }
+    ]
+  },
+  "citadel_ability_psychic_lift": { "fingerprint": "f99c8815", "hits": [{ "label": "Slam", "type": "spirit", "flat": "Damage" }] },
+  "citadel_ability_power_slash": {
+    "fingerprint": "3c984993",
+    "hits": [
+      { "label": "Full charge", "type": "spirit", "flat": "FullChargeDamage", "when": "fully charged" },
+      {
+        "label": "Medium charge",
+        "type": "spirit",
+        "flat": "FullChargeDamage",
+        "factor": { "kind": "percent", "amount": "MediumChargeDamagePct" },
+        "when": "released early, instead of full charge",
+        "isOnByDefault": false
+      },
+      {
+        "label": "Short charge",
+        "type": "spirit",
+        "flat": "FullChargeDamage",
+        "factor": { "kind": "percent", "amount": "ShortChargeDamagePct" },
+        "when": "released very early, instead of full charge",
+        "isOnByDefault": false
+      }
+    ],
+    "boosts": [{ "stat": "bulletResist", "amount": "BulletResist", "when": "while charging" }]
+  },
+  "citadel_ability_flying_strike": {
+    "fingerprint": "bbb39a9e",
+    "hits": [{ "label": "Slash", "type": "melee", "flat": "Damage" }],
+    "boosts": [{ "stat": "spirit", "amount": "SpiritBonus", "when": "after Flying Slash", "fromTier": 2 }]
+  },
+  "citadel_ability_healing_slash": {
+    "fingerprint": "2df2640a",
+    "hits": [{ "label": "Slash", "type": "spirit", "flat": "Damage" }],
+    "boosts": [
+      { "stat": "meleeDamage", "amount": "BuffMeleeDamage", "when": "after Crimson Slash hits", "fromTier": 1 },
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after Crimson Slash hits"
+      }
+    ]
+  },
+  "citadel_ability_infinity_slash": {
+    "fingerprint": "37de3ba4",
+    "boosts": [
+      { "stat": "gunDamagePerBullet", "amount": "WeaponDamageBonus", "when": "while transformed", "fromTier": 1 },
+      { "stat": "bulletResist", "amount": "BulletResist", "when": "while transformed" },
+      { "stat": "spiritResist", "amount": "TechResist", "when": "while transformed" }
+    ]
+  }
+}

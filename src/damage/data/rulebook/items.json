@@ -1,0 +1,1392 @@
+{
+  "upgrade_close_range": {
+    "fingerprint": "08109571",
+    "boosts": [
+      {
+        "stat": "closeGunDamage",
+        "amount": "CloseRangeBonusWeaponPower",
+        "trigger": "closeRange",
+        "when": "target in close range",
+        "reach": { "is": "within", "metres": "CloseRangeBonusDamageRange" },
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_clip_size": { "fingerprint": "c518ddd0" },
+  "upgrade_headshot_booster": {
+    "fingerprint": "05161030",
+    "hits": [
+      {
+        "label": "Headshot bonus",
+        "type": "gun",
+        "trigger": "headshot",
+        "flat": "HeadShotBonusDamage",
+        "when": "headshot",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Falloff applies. Unconfirmed whether weapon damage bonuses raise the flat amount."
+  },
+  "upgrade_high_velocity_mag": { "fingerprint": "553d1b92" },
+  "upgrade_non_player_bonus": { "fingerprint": "7b53afd2" },
+  "upgrade_rapid_rounds": { "fingerprint": "6658a6f2" },
+  "upgrade_medic_bullets": { "fingerprint": "a6fcf88c" },
+  "upgrade_active_reload": { "fingerprint": "f2caaea5", "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "when": "after a well-timed reload" }] },
+  "upgrade_fleetfoot_boots": { "fingerprint": "5e0a555c" },
+  "upgrade_intensifying_clip": {
+    "fingerprint": "0b947ee3",
+    "boosts": [{ "stat": "gunDamage", "amount": "BaseAttackDamagePercentAtMaxDuration", "when": "after firing without a pause" }]
+  },
+  "upgrade_kinetic_sash": {
+    "fingerprint": "f90647a8",
+    "boosts": [
+      { "stat": "fireRate", "amount": "BonusFireRate", "when": "after a dash jump, until you reload" },
+      { "stat": "ammoFlat", "amount": "BonusClipSize", "when": "after a dash jump, until you reload" }
+    ]
+  },
+  "upgrade_long_range": {
+    "fingerprint": "8ced8200",
+    "boosts": [
+      {
+        "stat": "farGunDamage",
+        "amount": "LongRangeBonusWeaponPower",
+        "trigger": "farRange",
+        "when": "target beyond the minimum distance",
+        "reach": { "is": "beyond", "metres": "LongRangeBonusWeaponPowerMinRange" },
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_melee_charge": {
+    "fingerprint": "235e4271",
+    "boosts": [
+      {
+        "stat": "meleeDamage",
+        "amount": "BonusHeavyMeleeDamage",
+        "trigger": "nextHeavyMelee",
+        "when": "next heavy melee only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Heavy melee only, not light. Unconfirmed whether it adds to or multiplies other melee damage."
+  },
+  "upgrade_crackshot": {
+    "fingerprint": "69af2242",
+    "hits": [
+      {
+        "label": "Mystic shot",
+        "type": "spirit",
+        "trigger": "bullet",
+        "flat": "ProcBonusMagicDamage",
+        "cooldown": "AbilityCooldown"
+      }
+    ]
+  },
+  "upgrade_pristine_emblem": {
+    "fingerprint": "e25454ea",
+    "boosts": [
+      {
+        "stat": "gunDamage",
+        "amount": "BaseAttackDamagePercentBonus",
+        "trigger": "enemyAboveHalfHealth",
+        "when": "enemy above half health",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_rechargingbullets": { "fingerprint": "caf313a3" },
+  "upgrade_slowing_bullets": { "fingerprint": "9f9d95ec" },
+  "upgrade_tech_defense_shredders": {
+    "fingerprint": "23ee323f",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a bullet hits"
+      }
+    ]
+  },
+  "upgrade_split_shot": {
+    "fingerprint": "f5bed30e",
+    "counters": [
+      {
+        "id": "multi",
+        "label": "Shots that hit two or more heroes",
+        "max": "MaxStacks",
+        "gives": { "stat": "gunDamage", "amount": "WeaponDamagePerStack" }
+      }
+    ]
+  },
+  "upgrade_weapon_backstabber": {
+    "fingerprint": "36dd90ac",
+    "hits": [
+      {
+        "label": "Wound",
+        "type": "spirit",
+        "trigger": "bullet",
+        "flat": "DPS",
+        "overTime": { "seconds": "DebuffDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "hit in close range",
+        "reach": { "is": "within", "metres": "ProcRadius" },
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a hit in close range",
+        "reach": { "is": "within", "metres": "ProcRadius" }
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a hit in close range",
+        "reach": { "is": "within", "metres": "ProcRadius" }
+      }
+    ]
+  },
+  "upgrade_blitz_bullets": { "fingerprint": "31d8be3b" },
+  "upgrade_titan_round": { "fingerprint": "97689244" },
+  "upgrade_headshot_booster2": {
+    "fingerprint": "d026153c",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "headshot",
+        "when": "after a headshot"
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "headshot",
+        "when": "after a headshot"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Applies after the first headshot. DiminishingMultiplier is in the data but its effect is unconfirmed."
+  },
+  "upgrade_thermal_detonator": {
+    "fingerprint": "1570cbf4",
+    "hits": [
+      {
+        "label": "Fire",
+        "type": "spirit",
+        "flat": "DPS",
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "enemy stays in the fire",
+        "cooldown": "AbilityCooldown"
+      },
+      {
+        "label": "Fire build-up",
+        "type": "spirit",
+        "flat": "DPSIncrease",
+        "times": 21,
+        "when": "enemy stays in the fire",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "enemy stands in the fire" },
+      { "stat": "meleeResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "enemy stands in the fire" }
+    ],
+    "isUnsure": true,
+    "note": "Assumes the enemy stays for the full duration. Build-up total is estimated, within about 5 percent."
+  },
+  "upgrade_bulletshredimbue": {
+    "fingerprint": "03ea572b",
+    "counters": [
+      {
+        "id": "heroes",
+        "label": "Heroes hit with the chosen ability",
+        "max": 6,
+        "start": 1,
+        "gives": { "stat": "gunDamage", "amount": "WeaponPowerPerStack" }
+      },
+      {
+        "id": "others",
+        "label": "Troopers hit with the chosen ability",
+        "max": "NonHeroStackLimit",
+        "gives": { "stat": "gunDamage", "amount": "WeaponPowerPerStackNonHero" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Maximum of 6 heroes is the enemy team size. Unconfirmed that trooper stacks count against heroes."
+  },
+  "upgrade_berserker": {
+    "fingerprint": "77903368",
+    "counters": [
+      {
+        "id": "rage",
+        "label": "Stacks from damage you took",
+        "max": "MaxStacks",
+        "gives": { "stat": "gunDamage", "amount": "WeaponPowerPerStack" }
+      }
+    ]
+  },
+  "upgrade_blood_tribute": {
+    "fingerprint": "bac0d4e1",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "while switched on",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_burst_fire": {
+    "fingerprint": "2b1a4ccf",
+    "boosts": [{ "stat": "fireRate", "amount": "ActivatedFireRate", "trigger": "bullet", "when": "after a bullet hits a hero" }]
+  },
+  "upgrade_non_player_bonus_sacrifice": {
+    "fingerprint": "42d2fa5f",
+    "boosts": [
+      { "stat": "gunDamage", "amount": "BaseAttackDamagePercent", "when": "after sacrificing a trooper" },
+      { "stat": "health", "amount": "BonusHealth", "when": "after sacrificing a trooper" }
+    ]
+  },
+  "upgrade_reinforcing_casings": {
+    "fingerprint": "bebdaf58",
+    "counters": [
+      {
+        "id": "hits",
+        "label": "Your bullets that hit a hero",
+        "max": 15,
+        "gives": { "stat": "bulletResist", "amount": "BulletResistPerStack" }
+      }
+    ]
+  },
+  "upgrade_express_shot": {
+    "fingerprint": "c60a3352",
+    "hits": [
+      {
+        "label": "Express Shot bonus damage",
+        "type": "gun",
+        "trigger": "bullet",
+        "factor": { "kind": "percentOfBullet", "amount": "ProcBaseAttackDamagePercent" },
+        "times": 2,
+        "when": "next attack, cannot crit",
+        "cooldown": "AbilityCooldown",
+        "usesBaseBullet": true
+      },
+      {
+        "label": "Express Shot second shot",
+        "type": "gun",
+        "trigger": "bullet",
+        "factor": { "kind": "percentOfBullet", "amount": 100 },
+        "when": "next attack, cannot crit",
+        "cooldown": "AbilityCooldown"
+      },
+      {
+        "label": "Express Shot bonus damage, secondary fire",
+        "type": "gun",
+        "trigger": "bullet",
+        "factor": { "kind": "percentOfBullet", "amount": "ProcBaseAttackDamagePercentAltFire" },
+        "times": 2,
+        "when": "secondary fire, replaces the main bonus",
+        "isOnByDefault": false,
+        "cooldown": "AbilityCooldown",
+        "usesBaseBullet": true
+      }
+    ],
+    "isUnsure": true,
+    "note": "Bonus adds to base weapon damage, so weaponPct overstates it slightly. Burst guns: first burst boosts one bullet only."
+  },
+  "upgrade_headhunter": {
+    "fingerprint": "503b14db",
+    "hits": [
+      {
+        "label": "Headhunter shot",
+        "type": "gun",
+        "trigger": "headshot",
+        "flat": "HeadShotBonusDamage",
+        "when": "headshot",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Falloff applies. Unconfirmed whether weapon damage bonuses raise the flat amount."
+  },
+  "upgrade_dps_aura": { "fingerprint": "b858aa18", "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "when": "item active" }] },
+  "upgrade_hollow_point_rounds": {
+    "fingerprint": "7a048fdc",
+    "boosts": [
+      {
+        "stat": "gunDamage",
+        "amount": "BaseAttackDamagePercent",
+        "when": "while you are at high health",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      {
+        "stat": "bulletResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a bullet hits while you are at high health"
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a bullet hits while you are at high health"
+      }
+    ]
+  },
+  "upgrade_bullet_armor_reduction_aura": {
+    "fingerprint": "50fe11e8",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "when": "only enemy hero nearby",
+        "factor": { "kind": "times", "amount": "SingleTargetPlayerMultiplier" }
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "when": "only enemy hero nearby",
+        "factor": { "kind": "times", "amount": "SingleTargetPlayerMultiplier" }
+      },
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "only enemy hero nearby",
+        "factor": { "kind": "times", "amount": "SingleTargetPlayerMultiplier" }
+      }
+    ]
+  },
+  "upgrade_close_quarter_combat": {
+    "fingerprint": "13230254",
+    "boosts": [
+      {
+        "stat": "closeGunDamage",
+        "amount": "CloseRangeBonusWeaponPower",
+        "trigger": "closeRange",
+        "when": "target in close range",
+        "reach": { "is": "within", "metres": "CloseRangeBonusDamageRange" },
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_cloaking_device_active": {
+    "fingerprint": "643aec37",
+    "boosts": [
+      { "stat": "gunDamage", "amount": "AmbushBonusWeaponDamage", "when": "after leaving stealth at full build-up" },
+      { "stat": "spirit", "amount": "AmbushBonusTechPower", "when": "after leaving stealth at full build-up" }
+    ]
+  },
+  "upgrade_sharpshooter": {
+    "fingerprint": "2ec81582",
+    "boosts": [
+      {
+        "stat": "farGunDamage",
+        "amount": "LongRangeBonusWeaponPower",
+        "trigger": "farRange",
+        "when": "target beyond the minimum distance",
+        "reach": { "is": "beyond", "metres": "LongRangeBonusWeaponPowerMinRange" },
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_spellslinger_headshots": {
+    "fingerprint": "783295a5",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a bullet hits"
+      }
+    ],
+    "counters": [
+      {
+        "id": "heads",
+        "label": "Headshots on the target",
+        "max": "MaxStacks",
+        "gives": { "stat": "spiritResist", "amount": "MagicResistReduction", "to": "enemy" }
+      }
+    ]
+  },
+  "upgrade_chain_lightning": {
+    "fingerprint": "a77b7b40",
+    "hits": [
+      {
+        "label": "Shock",
+        "type": "spirit",
+        "trigger": "bullet",
+        "flat": "DamagePerChain",
+        "when": "chance on each bullet",
+        "cooldown": "ProcCooldown",
+        "chancePercent": "ProcChance"
+      }
+    ]
+  },
+  "upgrade_toxic_bullets": {
+    "fingerprint": "33463218",
+    "hits": [
+      {
+        "label": "Bleed",
+        "type": "spirit",
+        "trigger": "bulletBuildUp",
+        "healthShare": { "percent": "DotHealthPercent", "of": "max" },
+        "overTime": { "seconds": "DotDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "after enough bullets hit"
+      }
+    ],
+    "isUnsure": true,
+    "note": "More hits refresh the bleed. Wiki tick counts disagree with the data. Shots needed depend on the hero."
+  },
+  "upgrade_weighted_shots": { "fingerprint": "887204cb" },
+  "upgrade_aprounds": {
+    "fingerprint": "713d7e9e",
+    "boosts": [{ "stat": "armorPierce", "amount": "ProcChance", "to": "enemy", "when": "chance on each bullet" }]
+  },
+  "upgrade_capacitor": {
+    "fingerprint": "c778c2e7",
+    "hits": [
+      {
+        "label": "Shock",
+        "type": "spirit",
+        "trigger": "bullet",
+        "flat": "DamagePerChain",
+        "when": "chance on each bullet",
+        "cooldown": "ProcCooldown",
+        "chancePercent": "ProcChance"
+      },
+      { "label": "Capacitor blast", "type": "spirit", "flat": "Damage", "when": "item active", "cooldown": "AbilityCooldown" }
+    ]
+  },
+  "upgrade_banshee_slugs": {
+    "fingerprint": "c49da929",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "headshot",
+        "when": "after a headshot"
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "headshot",
+        "when": "after a headshot"
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "MagicResistReduction",
+        "to": "enemy",
+        "trigger": "headshot",
+        "when": "after a headshot"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Applies after the first headshot, does not stack. DiminishingMultiplier is in the data but its effect is unconfirmed."
+  },
+  "upgrade_crushing_fists": {
+    "fingerprint": "eb84c125",
+    "boosts": [
+      {
+        "stat": "meleeDamage",
+        "amount": "BonusHeavyMeleeDamage",
+        "trigger": "nextHeavyMelee",
+        "when": "next heavy melee only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletResistReduction",
+        "to": "enemy",
+        "trigger": "melee",
+        "when": "after melee hits",
+        "counter": "fists"
+      }
+    ],
+    "counters": [
+      {
+        "id": "fists",
+        "label": "Melee stacks on the target",
+        "max": "MaxStacks",
+        "gives": { "stat": "bulletResist", "amount": "BulletResistReduction", "to": "enemy" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Heavy melee adds 2 stacks. Unconfirmed whether the heavy bonus adds to or multiplies other melee damage."
+  },
+  "upgrade_fervor": {
+    "fingerprint": "7811b642",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": "FervorFireRate",
+        "when": "you are at low health",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_glass_cannon": {
+    "fingerprint": "2c791afd",
+    "counters": [{ "id": "kills", "label": "Hero kills", "max": "MaxStacks", "gives": { "stat": "fireRate", "amount": "FireRatePerKill" } }]
+  },
+  "upgrade_critshot": {
+    "fingerprint": "ef0a444b",
+    "hits": [
+      {
+        "label": "Lucky bullet",
+        "type": "gun",
+        "trigger": "bullet",
+        "factor": { "kind": "percentOfBullet", "amount": "CritDamagePercent" },
+        "when": "chance on each bullet",
+        "chancePercent": "ProcChance"
+      }
+    ]
+  },
+  "upgrade_ricochet": { "fingerprint": "60531adc" },
+  "upgrade_proc_silence": {
+    "fingerprint": "482113b3",
+    "boosts": [
+      {
+        "stat": "spiritDamage",
+        "amount": "TechDamageReduction",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after a bullet hits"
+      }
+    ]
+  },
+  "upgrade_enchanted_holsters": {
+    "fingerprint": "38259974",
+    "boosts": [{ "stat": "reload", "amount": "ReloadSpeedMultipler", "when": "after casting in combat", "counter": "casts" }],
+    "counters": [
+      {
+        "id": "casts",
+        "label": "Abilities or items used in combat",
+        "max": "MaxStacks",
+        "gives": { "stat": "fireRate", "amount": "BonusFireRate" }
+      }
+    ]
+  },
+  "upgrade_tech_overflow": {
+    "fingerprint": "b72570d1",
+    "boosts": [
+      { "stat": "fireRate", "amount": "BonusFireRate", "trigger": "bullet", "when": "after enough bullets hit heroes" },
+      { "stat": "spirit", "amount": "BonusSpirit", "trigger": "bullet", "when": "after enough bullets hit heroes" }
+    ]
+  },
+  "upgrade_health": { "fingerprint": "e26952c5" },
+  "upgrade_endurance": { "fingerprint": "bce055b6" },
+  "upgrade_improved_stamina": { "fingerprint": "dd517b42" },
+  "upgrade_grit": {
+    "fingerprint": "36b4cf97",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_health_stimpak": { "fingerprint": "7e6799fc" },
+  "upgrade_lifestrike_gauntlets": { "fingerprint": "a09e6945" },
+  "upgrade_melee_rebuttal": {
+    "fingerprint": "c35d4f34",
+    "boosts": [
+      {
+        "stat": "allDamage",
+        "amount": "BonusDamagePercent",
+        "when": "after a successful parry",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_sprint_booster": { "fingerprint": "4a84216e" },
+  "upgrade_regenerating_bullet_shield": {
+    "fingerprint": "13506513",
+    "boosts": [
+      {
+        "stat": "gunDamage",
+        "amount": "BaseAttackDamagePercent",
+        "when": "while you are at high health",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "while you are at high health",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_vampire": { "fingerprint": "9877cc6a" },
+  "upgrade_debuff_reducer": { "fingerprint": "23aa8e5e" },
+  "upgrade_magic_shield": {
+    "fingerprint": "61f5304b",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "TechPower",
+        "when": "while you are at high health",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_cardio_calibrator": { "fingerprint": "89150d4e" },
+  "upgrade_guardian_ward": {
+    "fingerprint": "ae38b818",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "GuardianWardCombatBarrier",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_healbane": { "fingerprint": "beed4de9" },
+  "upgrade_healing_booster": { "fingerprint": "9cf554ad" },
+  "upgrade_vex_barrier": {
+    "fingerprint": "94514158",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "VexBarrierCombatBarrier",
+        "when": "after you are stunned, silenced or held",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_restorative_locket": { "fingerprint": "7729a9b3" },
+  "upgrade_return_fire": { "fingerprint": "fe79f5dc" },
+  "upgrade_health_stealing_magic": { "fingerprint": "87206a74" },
+  "upgrade_spirit_bubble": {
+    "fingerprint": "08641832",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "after taking heavy spirit damage",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "after taking heavy spirit damage",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_trophy_collector": { "fingerprint": "606e400e" },
+  "upgrade_weapon_shielding": {
+    "fingerprint": "576d6f69",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "after taking heavy weapon damage",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResist",
+        "when": "after taking heavy weapon damage",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_improved_bullet_armor": {
+    "fingerprint": "07d4072f",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResistBelowThreshold",
+        "when": "you are at low health",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_counterspell": {
+    "fingerprint": "71dc1d03",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "SpiritPower",
+        "when": "after parrying an ability",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_reduce_debuff_duration": { "fingerprint": "ef883172" },
+  "upgrade_chonky": { "fingerprint": "6f82020c" },
+  "upgrade_fury_trance": {
+    "fingerprint": "751a1951",
+    "boosts": [
+      { "stat": "fireRate", "amount": "ActiveBonusFireRate", "when": "item active" },
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_health_nova": { "fingerprint": "fde5bcd6" },
+  "upgrade_boxing_glove": { "fingerprint": "ca1f5ae9" },
+  "upgrade_rocket_booster": {
+    "fingerprint": "672e22e4",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_metal_skin": { "fingerprint": "1bc475d5" },
+  "upgrade_rescue_beam": { "fingerprint": "fc3ff1db" },
+  "upgrade_tech_purge": {
+    "fingerprint": "5578e8c6",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechResistBelowThreshold",
+        "when": "you are at low health",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_superior_stamina": { "fingerprint": "3b14b81f" },
+  "upgrade_veil_walker": { "fingerprint": "01116117" },
+  "upgrade_warp_stone": {
+    "fingerprint": "bed072d8",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletResist",
+        "when": "after teleporting",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_cheat_death": {
+    "fingerprint": "0338a847",
+    "boosts": [
+      {
+        "stat": "allDamage",
+        "amount": "DeathImmunityDamageReduction",
+        "when": "after damage that would have killed you",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_colossus": {
+    "fingerprint": "3270a56e",
+    "boosts": [
+      { "stat": "meleeDamage", "amount": "BonusMeleeDamagePercent", "when": "item active" },
+      {
+        "stat": "bulletResist",
+        "amount": "BuffBulletResist",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "BuffTechResist",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_divine_barrier": {
+    "fingerprint": "1d7188a3",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_diviners_kevlar": {
+    "fingerprint": "374f70ea",
+    "boosts": [
+      { "stat": "spirit", "amount": "TechPower", "trigger": "ultimate", "when": "after casting your ultimate" },
+      {
+        "stat": "shield",
+        "amount": "CombatBarrier",
+        "trigger": "ultimate",
+        "when": "after casting your ultimate",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_healbuff": {
+    "fingerprint": "7339eff8",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": "BonusFireRate",
+        "when": "after you heal yourself",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_auto_cleanse": {
+    "fingerprint": "dd67e081",
+    "boosts": [
+      {
+        "stat": "shield",
+        "amount": "VexBarrierCombatBarrier",
+        "when": "after you are stunned, silenced or held",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_infuser": { "fingerprint": "09f548fb", "boosts": [{ "stat": "spirit", "amount": "BonusSpirit", "when": "item active" }] },
+  "upgrade_inhibitor": {
+    "fingerprint": "9dea5d11",
+    "boosts": [
+      {
+        "stat": "allDamage",
+        "amount": "OutgoingDamagePenaltyPercent",
+        "to": "enemy",
+        "trigger": "bullet",
+        "when": "after enough bullets hit",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_juggernaut": {
+    "fingerprint": "a7cc0c2a",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "when": "after the enemy shoots you"
+      }
+    ]
+  },
+  "upgrade_damage_recycler": { "fingerprint": "4974d029" },
+  "upgrade_phantom_strike": {
+    "fingerprint": "4140a54e",
+    "hits": [
+      {
+        "label": "Phantom Strike impact",
+        "type": "spirit",
+        "flat": "ImpactDamage",
+        "when": "item active",
+        "cooldown": "AbilityCooldown"
+      }
+    ]
+  },
+  "upgrade_deflecting_armor": {
+    "fingerprint": "aa07fde5",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "DeflectionPercent",
+        "when": "average over many bullets",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ],
+    "isUnsure": true,
+    "note": "Chance to ignore a whole bullet, treated as average resist. Blocking on-hit effects (BulletProcDeflectionPercent) not modelled."
+  },
+  "upgrade_siphon_bullets": {
+    "fingerprint": "d8f01b91",
+    "hits": [
+      {
+        "label": "Stolen health",
+        "type": "pure",
+        "trigger": "bullet",
+        "healthShare": { "percent": "HealthStealPctHero", "of": "max" },
+        "when": "bullet hits",
+        "cooldown": "ProcCooldown"
+      }
+    ]
+  },
+  "upgrade_spellbreaker": {
+    "fingerprint": "cb368a7b",
+    "isUnsure": true,
+    "note": "Reduces one hit, not all spirit damage. Unconfirmed whether the limit is checked before resists."
+  },
+  "upgrade_unstoppable": { "fingerprint": "da2f1090" },
+  "upgrade_surging_power": {
+    "fingerprint": "7763d8d1",
+    "boosts": [
+      { "stat": "fireRate", "amount": "ActiveBonusFireRate", "when": "item active" },
+      { "stat": "ammo", "amount": "ActiveReloadPercent", "when": "item active" }
+    ],
+    "isUnsure": true,
+    "note": "Ammo is added once on use, on top of the magazine. Assumed to be a share of magazine size."
+  },
+  "upgrade_absorbing_armor": { "fingerprint": "2d1c3ad9" },
+  "upgrade_extra_charge": {
+    "fingerprint": "389e042f",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "BonusSpiritForChargedAbilities",
+        "scope": "chargedAbility",
+        "when": "charged abilities only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_improved_spirit": { "fingerprint": "c5b808e8" },
+  "upgrade_goose_egg": {
+    "fingerprint": "67d2dc8d",
+    "isUnsure": true,
+    "note": "Assumes the penalty ends once hatched. Permanent buffs from hatching are random and not in the data."
+  },
+  "upgrade_magic_burst": {
+    "fingerprint": "96ee0da9",
+    "hits": [
+      {
+        "label": "Mystic Burst",
+        "type": "spirit",
+        "trigger": "bigAbilityHit",
+        "flat": "Damage",
+        "when": "ability hit is big enough",
+        "cooldown": "AbilityChargeUpTime",
+        "threshold": "MinimumDamage"
+      }
+    ]
+  },
+  "upgrade_magic_reach": { "fingerprint": "8d8c6530" },
+  "upgrade_mystic_regeneration": { "fingerprint": "04b2125c" },
+  "upgrade_withering_whip": {
+    "fingerprint": "75076ea0",
+    "boosts": [
+      { "stat": "fireRate", "amount": { "property": "FireRateSlow", "times": -1 }, "to": "enemy", "when": "item active" },
+      { "stat": "bulletResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "item active" },
+      { "stat": "meleeResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "item active" }
+    ]
+  },
+  "upgrade_acolytes_glove": {
+    "fingerprint": "711410aa",
+    "hits": [
+      {
+        "label": "Spirit Strike",
+        "type": "spirit",
+        "trigger": "melee",
+        "flat": "SpiritDamage",
+        "when": "light or heavy melee hits",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "melee",
+        "when": "light or heavy melee hits"
+      }
+    ]
+  },
+  "upgrade_arcane_surge": {
+    "fingerprint": "7282da76",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "SpiritPower",
+        "scope": "nextAbility",
+        "when": "next ability after a dash jump",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "abilityDuration",
+        "amount": "BonusAbilityDurationPercent",
+        "scope": "nextAbility",
+        "when": "next ability after a dash jump",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_bullet_resist_shredder": {
+    "fingerprint": "31ee507f",
+    "boosts": [
+      {
+        "stat": "bulletResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "trigger": "spiritDamageDealt",
+        "when": "after you deal spirit damage"
+      },
+      {
+        "stat": "meleeResist",
+        "amount": "BulletArmorReduction",
+        "to": "enemy",
+        "trigger": "spiritDamageDealt",
+        "when": "after you deal spirit damage"
+      }
+    ]
+  },
+  "upgrade_cold_front": {
+    "fingerprint": "5b6114d5",
+    "hits": [{ "label": "Ice blast", "type": "spirit", "flat": "Damage", "when": "item active", "cooldown": "AbilityCooldown" }]
+  },
+  "upgrade_magic_tempo": { "fingerprint": "a339c6eb" },
+  "upgrade_arcane_extension": {
+    "fingerprint": "4a7e80a6",
+    "boosts": [
+      {
+        "stat": "abilityDuration",
+        "amount": "BonusAbilityDurationPercent",
+        "trigger": "chosenAbility",
+        "scope": "chosenAbility",
+        "when": "chosen ability only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_soaring_spirit": { "fingerprint": "04cfa504" },
+  "upgrade_magic_slow": { "fingerprint": "1be83fd8" },
+  "upgrade_magic_vulnerability": {
+    "fingerprint": "585ed4c5",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "spiritDamageDealt",
+        "when": "after you deal spirit damage"
+      }
+    ]
+  },
+  "upgrade_quick_silver": {
+    "fingerprint": "3e6a1b66",
+    "hits": [
+      {
+        "label": "Quicksilver damage",
+        "type": "spirit",
+        "trigger": "chosenAbility",
+        "flat": "Damage",
+        "when": "chosen ability hits",
+        "cooldown": "AbilityChargeUpTime"
+      }
+    ],
+    "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "trigger": "chosenAbility", "when": "after using the chosen ability" }]
+  },
+  "upgrade_containment": { "fingerprint": "495c0548" },
+  "upgrade_spirit_sap": {
+    "fingerprint": "e7fbb423",
+    "boosts": [
+      { "stat": "spiritResist", "amount": "MagicResistReduction", "to": "enemy", "when": "item active" },
+      { "stat": "spirit", "amount": "TechPowerReduction", "to": "enemy", "when": "item active" }
+    ]
+  },
+  "upgrade_suppressor": {
+    "fingerprint": "93684e12",
+    "boosts": [
+      {
+        "stat": "fireRate",
+        "amount": { "property": "FireRateSlow", "times": -1 },
+        "to": "enemy",
+        "trigger": "spiritDamageDealt",
+        "when": "after you deal spirit damage"
+      }
+    ]
+  },
+  "upgrade_rupture": {
+    "fingerprint": "cdabb047",
+    "hits": [
+      {
+        "label": "Decay",
+        "type": "spirit",
+        "healthShare": { "percent": "DotHealthPercent", "of": "current" },
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "item active",
+        "cooldown": "AbilityCooldown",
+        "cannotKill": true
+      }
+    ]
+  },
+  "upgrade_greater_withering_whip": {
+    "fingerprint": "f2419c67",
+    "boosts": [
+      { "stat": "bulletResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "item active" },
+      { "stat": "meleeResist", "amount": "BulletArmorReduction", "to": "enemy", "when": "item active" }
+    ]
+  },
+  "upgrade_tech_range": { "fingerprint": "75e729f0" },
+  "upgrade_target_stun": { "fingerprint": "f9bd8cd9" },
+  "upgrade_resonant_healing": { "fingerprint": "54314014" },
+  "upgrade_rapid_recharge": {
+    "fingerprint": "fd4cc629",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "BonusSpiritForChargedAbilities",
+        "scope": "chargedAbility",
+        "when": "charged abilities only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_targeted_silence": {
+    "fingerprint": "639cfcc5",
+    "hits": [{ "label": "Silence Wave", "type": "spirit", "flat": "Damage", "when": "item active", "cooldown": "AbilityCooldown" }]
+  },
+  "upgrade_spirit_snatch": {
+    "fingerprint": "053e1a51",
+    "hits": [
+      {
+        "label": "Spirit Snatch",
+        "type": "spirit",
+        "trigger": "melee",
+        "flat": "SpiritDamage",
+        "when": "light or heavy melee hits",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "melee",
+        "when": "light or heavy melee hits"
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorGain",
+        "trigger": "melee",
+        "when": "light or heavy melee hits",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      { "stat": "spirit", "amount": "TechPowerReduction", "to": "enemy", "trigger": "melee", "when": "light or heavy melee hits" },
+      {
+        "stat": "spirit",
+        "amount": "TechPowerGain",
+        "trigger": "melee",
+        "when": "light or heavy melee hits",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      }
+    ]
+  },
+  "upgrade_cooldown_reduction": { "fingerprint": "7d2405d8" },
+  "upgrade_imbued_duration_extender": { "fingerprint": "34e0520b" },
+  "upgrade_magic_storm": {
+    "fingerprint": "33a2bbe9",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "ImbuedTechPower",
+        "trigger": "chosenAbility",
+        "scope": "chosenAbility",
+        "when": "chosen ability only",
+        "isOnByDefault": { "attacking": true, "defending": true }
+      },
+      { "stat": "fireRate", "amount": "FireRateBonus", "trigger": "chosenAbility", "when": "after using the chosen ability" }
+    ]
+  },
+  "upgrade_magic_shock": {
+    "fingerprint": "e1d9a627",
+    "hits": [
+      {
+        "label": "Tankbuster",
+        "type": "pure",
+        "trigger": "bigAbilityHit",
+        "flat": "Damage",
+        "when": "ability hit is big enough",
+        "cooldown": "AbilityChargeUpTime",
+        "threshold": "MinimumDamage"
+      },
+      {
+        "label": "Tankbuster health damage",
+        "type": "pure",
+        "trigger": "bigAbilityHit",
+        "healthShare": { "percent": "CurrentHealthDamage", "of": "current" },
+        "when": "ability hit is big enough",
+        "cooldown": "AbilityChargeUpTime",
+        "threshold": "MinimumDamage"
+      }
+    ]
+  },
+  "upgrade_tech_damage_pulse": {
+    "fingerprint": "0b90a6cf",
+    "hits": [
+      {
+        "label": "Torment Pulse",
+        "type": "spirit",
+        "flat": "DamagePulseAmount",
+        "when": "enemy stays close",
+        "cooldown": "AbilityCooldown"
+      }
+    ]
+  },
+  "upgrade_arctic_blast": {
+    "fingerprint": "f97b129a",
+    "hits": [{ "label": "Ice blast", "type": "spirit", "flat": "Damage", "when": "item active", "cooldown": "AbilityCooldown" }]
+  },
+  "upgrade_boundless_spirit": { "fingerprint": "08de794b" },
+  "upgrade_glitch": {
+    "fingerprint": "662a0e06",
+    "boosts": [{ "stat": "allDamage", "amount": "OutgoingDamagePenaltyPercent", "when": "item active" }]
+  },
+  "upgrade_ability_power_shard": { "fingerprint": "c2c529af" },
+  "upgrade_escalating_exposure": {
+    "fingerprint": "5a0e04c2",
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechArmorDamageReduction",
+        "to": "enemy",
+        "trigger": "spiritDamageDealt",
+        "when": "after you deal spirit damage"
+      }
+    ],
+    "counters": [
+      {
+        "id": "amp",
+        "label": "Spirit damage stacks on the target",
+        "max": "MaxStacks",
+        "gives": { "stat": "spiritDamage", "amount": "MagicIncreasePerStack" }
+      }
+    ],
+    "isUnsure": true,
+    "note": "The resist loss is assumed to apply once; only the damage bonus is described as stacking."
+  },
+  "upgrade_self_bubble": {
+    "fingerprint": "1f3a7840",
+    "boosts": [
+      {
+        "stat": "spirit",
+        "amount": "BonusSpirit",
+        "when": "after leaving the void",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      },
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "after leaving the void",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_focus_lens": {
+    "fingerprint": "cbd4476b",
+    "boosts": [
+      { "stat": "spiritResist", "amount": "MagicResistReduction", "to": "enemy", "when": "item active" },
+      { "stat": "spirit", "amount": "TechPowerReduction", "to": "enemy", "when": "item active" },
+      { "stat": "damageTaken", "amount": "PercentDamage", "to": "enemy", "when": "damage dealt during the silence" }
+    ],
+    "isUnsure": true,
+    "note": "Repeated damage lands when the silence ends. Unconfirmed whether resists reduce it a second time."
+  },
+  "upgrade_ultimate_burst": {
+    "fingerprint": "187e6661",
+    "hits": [{ "label": "Lightning Scroll", "type": "spirit", "trigger": "ultimate", "flat": "Damage", "when": "your ultimate hits" }]
+  },
+  "upgrade_magic_carpet": { "fingerprint": "e72fb9f1" },
+  "upgrade_ethereal_bullets": {
+    "fingerprint": "b14809d8",
+    "hits": [
+      {
+        "label": "Mercurial Magnum damage",
+        "type": "spirit",
+        "trigger": "chosenAbility",
+        "flat": "Damage",
+        "when": "chosen ability hits",
+        "cooldown": "AbilityChargeUpTime"
+      },
+      {
+        "label": "Spirit damage on each bullet",
+        "type": "spirit",
+        "trigger": "bullet",
+        "factor": { "kind": "percentOfBullet", "amount": "BulletsBonusMagicDamage" },
+        "when": "after the chosen ability, until you reload",
+        "usesBaseBullet": true,
+        "onEveryBullet": true
+      }
+    ],
+    "boosts": [{ "stat": "fireRate", "amount": "BonusFireRate", "trigger": "chosenAbility", "when": "after using the chosen ability" }],
+    "isUnsure": true,
+    "note": "Uses base bullet damage, so weaponPct overstates it. Other entry: share of the magazine refilled."
+  },
+  "upgrade_mystic_reverb": {
+    "fingerprint": "9fb75dba",
+    "boosts": [
+      {
+        "stat": "spiritDamage",
+        "amount": "TechDamagePercent",
+        "trigger": "chosenAbility",
+        "scope": "chosenAbility",
+        "when": "chosen ability only, after a delay"
+      }
+    ],
+    "isUnsure": true,
+    "note": "Main target assumed hit. MaxHealthDamage and MinimumDamage are not in the item text, so left out."
+  },
+  "upgrade_ability_refresher": { "fingerprint": "6e1d8a8a" },
+  "upgrade_discord": {
+    "fingerprint": "816d77c2",
+    "hits": [
+      {
+        "label": "Scourge aura",
+        "type": "spirit",
+        "healthShare": { "percent": "MaxHealthPercentAsDPS", "of": "max" },
+        "overTime": { "seconds": "AbilityDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "item active, enemy stays close",
+        "cooldown": "AbilityCooldown"
+      }
+    ],
+    "boosts": [
+      {
+        "stat": "spiritResist",
+        "amount": "TechResist",
+        "when": "item active",
+        "isOnByDefault": { "attacking": false, "defending": false }
+      }
+    ]
+  },
+  "upgrade_spirit_burn": {
+    "fingerprint": "65ffd6d8",
+    "hits": [
+      {
+        "label": "Explosion",
+        "type": "spirit",
+        "trigger": "spiritDamageDealt",
+        "flat": "ExplosionDamage",
+        "when": "enough spirit damage in a short time",
+        "cooldown": "ImmunityDuration",
+        "threshold": "DamageThreshold"
+      },
+      {
+        "label": "Burn",
+        "type": "spirit",
+        "trigger": "spiritDamageDealt",
+        "flat": "DPS",
+        "overTime": { "seconds": "DebuffDuration", "every": "TickRate", "isPerSecond": true },
+        "when": "enough spirit damage in a short time",
+        "cooldown": "ImmunityDuration",
+        "threshold": "DamageThreshold"
+      }
+    ]
+  },
+  "upgrade_transcendent_cooldown": { "fingerprint": "0b563a58" },
+  "upgrade_aoe_root": { "fingerprint": "bceacaa3" }
+}
