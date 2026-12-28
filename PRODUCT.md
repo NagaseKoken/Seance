@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js, React, TypeScript and Tailwind. Data comes from the community Deadlock API and Valve's Steam posts. No database or accounts yet. Built so far: Home, Items, Heroes and a full page for each hero. Heroes, abilities, builds, items, game updates and top players are live too; the large hero pictures are files from deadlock.wiki, added by hand for each new hero; nothing is typed in by hand except the plain item descriptions.
+Next.js, React, TypeScript and Tailwind. Data comes from the community Deadlock API and Valve's Steam posts. No database or accounts yet. Built so far: Home, Items, Heroes, a full page for each hero, and a damage calculator for any hero against any other. Heroes, abilities, builds, items, game updates and top players are live too; the large hero pictures are files from deadlock.wiki, added by hand for each new hero; nothing is typed in by hand except the plain item descriptions and the calculator's rules for how damage adds up.
 
 ## Users
 

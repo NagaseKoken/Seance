@@ -1,0 +1,30 @@
+{
+  "startingSouls": 600,
+  "heroes": {
+    "hero_deadpack": {
+      "extraGuns": [{ "label": "Charged shot", "weapon": "ability_deadpack_primary_weapon_charge", "damage": 48, "ammoPerShot": 2 }]
+    },
+    "hero_werewolf": { "extraGuns": [{ "label": "Claws", "weapon": "citadel_weapon_werewolf_claws" }] }
+  },
+  "guns": {
+    "citadel_weapon_fencer_set": { "stopsAtFalloffEnd": true },
+    "citadel_weapon_baba_set": { "headshotBonusPercent": -20, "pelletsOnOneTarget": 1 },
+    "citadel_weapon_punkgoat_set": { "headshotBonusPercent": -20 },
+    "citadel_weapon_unicorn_set": { "headshotBonusPercent": -25 },
+    "ability_deadpack_primary_weapon_charge": { "cannotHeadshot": true },
+    "citadel_weapon_drifter_set": { "headshotBonusPercent": -45, "stopsAtFalloffEnd": true, "pelletsOnOneTarget": 1 },
+    "citadel_weapon_necro_set": { "cannotHeadshot": true, "stopsAtFalloffEnd": true },
+    "citadel_weapon_kelvin_set": { "headshotBonusPercent": -25 },
+    "citadel_weapon_nurse_set": { "headshotBonusPercent": -40 },
+    "citadel_weapon_bookworm_set2": { "cannotHeadshot": true },
+    "ability_familiar_primary_weapon_bubblegun": { "headshotBonusPercent": -20 },
+    "citadel_weapon_shiv_alt": { "ammoPerShot": 4 },
+    "citadel_weapon_werewolf_claws": { "cannotHeadshot": true },
+    "citadel_weapon_chessmaster_shotgun": { "headshotBonusPercent": -20 },
+    "citadel_weapon_doorman_set": { "headshotBonusPercent": -30 },
+    "citadel_weapon_artist_set": { "headshotBonusPercent": -20 },
+    "citadel_weapon_viscous_set_2": { "cannotHeadshot": true, "ammoPerShot": 4 },
+    "citadel_weapon_viper_set": { "headshotBonusPercent": -30 },
+    "citadel_weapon_yamato_alt": { "cannotHeadshot": true, "ammoPerShot": 3 }
+  }
+}
