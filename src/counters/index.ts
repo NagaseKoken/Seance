@@ -14,13 +14,13 @@ const ENEMY_DAYS_PER_REQUEST = 1;
 const BUYER_DAYS_PER_REQUEST = 7;
 
 async function getGamesByEnemy(window: Window) {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_DAILY);
   return fetchGamesByEnemy(window);
 }
 
 async function getGamesByBuyer(window: Window) {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_DAILY);
   return fetchGamesByBuyer(window);
 }
@@ -29,7 +29,7 @@ const collect = async (windows: readonly Window[], load: (window: Window) => Pro
   (await Promise.all(windows.map(load))).flat();
 
 async function getCountersByHero(): Promise<ReadonlyMap<number, readonly CounterItem[]>> {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_HOURLY);
   const [heroes, items, matchups, againstEnemies, byBuyers] = await Promise.all([
     getHeroes(),

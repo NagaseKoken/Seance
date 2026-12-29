@@ -22,7 +22,7 @@ export interface Ability {
 }
 
 async function getAbilitiesByHero(): Promise<Record<string, readonly Ability[]>> {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_HOURLY);
   const [heroes, abilities] = await Promise.all([requestAsset('heroes'), requestAsset('items/by-type/ability')]);
   const byHero = parseAbilities({ heroes, abilities });
