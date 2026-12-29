@@ -38,6 +38,12 @@ Then open http://localhost:3000.
 | `npm test` | Reading the live data, tiers, search, sorting, the damage rules and the fight in the address |
 | `npm run build`, then `npm run test:browser` | Every page in Chrome, at computer and phone size |
 
+## Publish it
+
+The site is ready for Vercel's free plan. Import the repository there and keep the default settings. It needs no keys and no database. After that, every push to `main` goes online.
+
+Vercel does not reliably keep data in memory between page refreshes. Mark data that several pages need with `'use cache: remote'`, so that Vercel saves it once for all pages. Keep `'use cache'` for data that only one page needs. A server that is always on keeps both in memory, so the code also runs there unchanged.
+
 ## Where things are
 
 - `src/app`: one folder per page. Each item and hero has its own link, such as `/items/healing-rite`.

@@ -9,7 +9,7 @@ import { summarizeBuild, type HeroBuild } from './summarize';
 export type { BuildItem, HeroBuild } from './summarize';
 
 async function getHighRankBuys() {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_HOURLY);
   const [heroGames, itemBuys] = await Promise.all([fetchHeroGames(), fetchItemBuys()]);
   return { heroGames, itemBuys };

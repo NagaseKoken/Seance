@@ -6,13 +6,13 @@ import { requestAsset } from './request';
 import type { Hero, Item } from './schema';
 
 export async function getItems(): Promise<readonly Item[]> {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_HOURLY);
   return parseItems(await requestAsset('items/by-type/upgrade'));
 }
 
 export async function getHeroes(): Promise<readonly Hero[]> {
-  'use cache';
+  'use cache: remote';
   cacheLife(REFRESH_HOURLY);
   return parseHeroes(await requestAsset('heroes'));
 }
