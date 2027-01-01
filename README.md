@@ -91,4 +91,4 @@ Home also shows Valve's own Steam posts and the leaderboard. The newest four pos
 
 The pictures are Valve's artwork. Check Valve's rules before the site goes public.
 
-Séance is a fan project. It is not made by or connected to Valve. Deadlock and its art belong to Valve.
+Séance is a fan project. It is not made by or connected to Valve.
